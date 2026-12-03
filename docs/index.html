@@ -54,94 +54,106 @@ description: Memoria técnica de una celda robotizada barista con UR12e, cinemá
     <div class="report-section-content">
       <h2>Flujo de señales y bloques</h2>
       <p class="section-lead">Pulsa un bloque para consultar sus entradas, salidas y función dentro del modelo.</p>
-      <div class="model-config"><span>MODELO <strong>Control_UR12e.slx</strong></span><span>FIXED STEP <strong>0.02 s</strong></span><span>STOP TIME <strong>74 s</strong></span></div>
+      <div class="model-config"><span>MODELO <strong>Control_UR12e.slx</strong></span><span>SOLVER <strong>ode4</strong></span><span>FIXED STEP <strong>0.09 s</strong></span><span>STOP TIME <strong>74 s</strong></span></div>
       <div class="simulink-board" aria-label="Diagrama interactivo de arquitectura Simulink">
-        <div class="sim-flow-row">
-          <button class="sim-block sim-source" type="button" data-sim-block="clock"><span class="sim-block-type">FUENTE</span><strong>Clock</strong><small>t · segundos</small></button>
-          <span class="sim-wire"><span>t</span></span>
-          <button class="sim-block" type="button" data-sim-block="trajectory"><span class="sim-block-type">MATLAB FUNCTION</span><strong>Trayectorias_<wbr>deseadas</strong><small>waypoints · polinomio quíntico</small></button>
-          <span class="sim-wire"><span>x<sub>d</sub>, y<sub>d</sub>, z<sub>d</sub></span></span>
-          <button class="sim-block sim-primary" type="button" data-sim-block="inverse"><span class="sim-block-type">MATLAB FUNCTION</span><strong>cin_inv</strong><small>CI analítica · q ∈ ℝ⁶ [rad]</small></button>
-          <span class="sim-wire"><span>q</span></span>
-          <button class="sim-block sim-output" type="button" data-sim-block="move"><span class="sim-block-type">MATLAB FUNCTION</span><strong>Mover_UR12e</strong><small>puente API · RoboDK</small></button>
+        <figure class="actual-model-figure">
+          <div class="actual-model-image">
+            <img src="{{ '/assets/images/control-ur12e-model.png' | relative_url }}" alt="Vista real del diagrama principal de Control_UR12e.slx, con planificación, cinemática inversa y directa, movimiento RoboDK, control de pinza, señales y bloques de monitorización." width="500" height="500">
+            <button class="model-hotspot hotspot-clock-one" type="button" data-sim-block="clock" aria-label="Abrir detalle de Clock1"></button>
+            <button class="model-hotspot hotspot-trajectory" type="button" data-sim-block="trajectory" aria-label="Abrir bloque Planificación de trayectorias"></button>
+            <button class="model-hotspot hotspot-gripper" type="button" data-sim-block="gripper" aria-label="Abrir bloque Control_Gripper"></button>
+            <button class="model-hotspot hotspot-clock-two" type="button" data-sim-block="clock" aria-label="Abrir detalle de Clock2"></button>
+            <button class="model-hotspot hotspot-inverse" type="button" data-sim-block="inverse" aria-label="Abrir bloque cin_inv"></button>
+            <button class="model-hotspot hotspot-move" type="button" data-sim-block="move" aria-label="Abrir bloque Mover_UR12e"></button>
+            <button class="model-hotspot hotspot-forward" type="button" data-sim-block="forward" aria-label="Abrir bloque Cinemática directa UR12e"></button>
+          </div>
+          <figcaption>Captura incrustada en el archivo Simulink original. Pulsa una zona resaltada o selecciona un bloque.</figcaption>
+        </figure>
+        <div class="model-hotspot-index" aria-label="Bloques MATLAB Function interactivos">
+          <button class="sim-block" type="button" data-sim-block="trajectory"><span class="sim-block-type">MATLAB FUNCTION</span><strong>Planificación de trayectorias</strong><small>t → x<sub>d</sub>, y<sub>d</sub>, z<sub>d</sub> y derivadas</small></button>
+          <button class="sim-block sim-primary" type="button" data-sim-block="inverse"><span class="sim-block-type">MATLAB FUNCTION</span><strong>cin_inv</strong><small>x<sub>d</sub>, y<sub>d</sub>, z<sub>d</sub>, t → q [rad]</small></button>
+          <button class="sim-block sim-output" type="button" data-sim-block="move"><span class="sim-block-type">MATLAB FUNCTION</span><strong>Mover_UR12e</strong><small>q [rad] → RoboDK [°]</small></button>
+          <button class="sim-block sim-verify" type="button" data-sim-block="forward"><span class="sim-block-type">SUBSISTEMA MATLAB</span><strong>Cinemática directa UR12e</strong><small>q [rad] → x, y, z [m]</small></button>
+          <button class="sim-block sim-gripper" type="button" data-sim-block="gripper"><span class="sim-block-type">MATLAB FUNCTION</span><strong>Control_Gripper</strong><small>t → apertura y evento</small></button>
         </div>
-        <div class="sim-branch-row"><span class="sim-branch-label">Rama de verificación articular</span><span class="sim-wire"><span>q [6×1]</span></span><button class="sim-block sim-verify" type="button" data-sim-block="forward"><span class="sim-block-type">VERIFICACIÓN</span><strong>cin_dir</strong><small>q → posición [x, y, z]</small></button><span class="sim-wire"><span>x, y, z</span></span><span class="sim-scope">Scopes · comprobación cartesiana</span></div>
-        <div class="sim-flow-row sim-gripper-row">
-          <button class="sim-block sim-source" type="button" data-sim-block="clock"><span class="sim-block-type">MISMA FUENTE</span><strong>Clock</strong><small>t · segundos</small></button>
-          <span class="sim-wire"><span>t</span></span>
-          <button class="sim-block sim-gripper" type="button" data-sim-block="gripper"><span class="sim-block-type">MATLAB FUNCTION</span><strong>Control_Gripper</strong><small>apertura · eventos</small></button>
-          <span class="sim-wire sim-event-wire"><span>API + eventos</span></span>
-          <button class="sim-block sim-output" type="button" data-sim-block="robodk"><span class="sim-block-type">ESCENA 3D</span><strong>RoboDK</strong><small>robot · cafetera · vaso</small></button>
-        </div>
-        <div class="simulink-legend"><span><i class="legend-signal"></i> señal de datos</span><span><i class="legend-event"></i> evento de agarre / liberación</span><span class="diagram-note">Clock distribuye t al planificador, cin_inv y Control_Gripper. Esquema funcional; no es una captura del modelo .slx.</span></div>
+        <div class="simulink-legend"><span><i class="legend-signal"></i> señales y ramas de monitorización</span><span><i class="legend-event"></i> evento de agarre / liberación</span><span class="diagram-note">El archivo tiene dos fuentes de tiempo: Clock1 alimenta el planificador y la pinza; Clock2 alimenta cin_inv. Las salidas q se bifurcan hacia Mover_UR12e y la cinemática directa.</span></div>
       </div>
-      <div class="model-note"><strong>Nota de implementación:</strong> la descripción permite reconstruir la arquitectura funcional, pero el archivo <code>Control_UR12e.slx</code> no está entre los materiales disponibles. Por ello, las máscaras, coordenadas gráficas y conexiones exactas del modelo original no se representan como una copia binaria del archivo.</div>
+      <div class="model-note"><strong>Modelo original y código:</strong> la imagen corresponde a la vista incluida en <code>Control_UR12e.slx</code>; los paneles muestran el código de los MATLAB Function extraído del modelo. <a href="https://github.com/diegomaarquez/UR3-Robotica/blob/main/Matlab/Control_UR12e.slx?raw=true">Descargar modelo Simulink</a> · <a href="https://github.com/diegomaarquez/UR3-Robotica/tree/main/Matlab">Ver archivos MATLAB</a>.</div>
     </div>
   </section>
 
   <dialog class="sim-dialog" id="sim-detail-clock" aria-labelledby="sim-title-clock">
     <div class="sim-dialog-head"><p>SIMULINK / FUENTE DE TIEMPO</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
-    <h3 id="sim-title-clock">Clock</h3><p class="sim-dialog-summary">Genera el tiempo de simulación <code>t</code>, en segundos, que sincroniza las trayectorias, la orientación y los eventos de la pinza.</p>
-    <dl class="sim-io"><dt>Salida</dt><dd><code>t ∈ [0, 74] s</code></dd><dt>Conecta con</dt><dd><code>Trayectorias_deseadas</code>, <code>cin_inv</code> y <code>Control_Gripper</code></dd></dl>
+    <h3 id="sim-title-clock">Clock1 / Clock2</h3><p class="sim-dialog-summary">El modelo original contiene dos bloques Clock independientes, ambos en segundos y con el mismo tiempo global de simulación.</p>
+    <dl class="sim-io"><dt>Clock1</dt><dd>Alimenta <code>Trayectorias_deseadas</code> y <code>Control_Gripper</code>.</dd><dt>Clock2</dt><dd>Alimenta <code>cin_inv</code>, que combina el tiempo con <code>x<sub>d</sub>, y<sub>d</sub>, z<sub>d</sub></code>.</dd><dt>Rango</dt><dd><code>0–74 s</code>, según la configuración del modelo.</dd></dl>
   </dialog>
 
   <dialog class="sim-dialog" id="sim-detail-trajectory" aria-labelledby="sim-title-trajectory">
     <div class="sim-dialog-head"><p>SIMULINK / MATLAB FUNCTION</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
-    <h3 id="sim-title-trajectory">Trayectorias_deseadas(t)</h3><p class="sim-dialog-summary">Selecciona el tramo temporal activo y calcula la posición deseada del TCP. Durante las rotaciones en punto fijo o el cierre de la pinza mantiene constantes las coordenadas.</p>
-    <dl class="sim-io"><dt>Entrada</dt><dd><code>t</code>, desde Clock</dd><dt>Salidas</dt><dd><code>x<sub>d</sub>, y<sub>d</sub>, z<sub>d</sub></code> y derivadas para monitorización</dd><dt>Método</dt><dd>Waypoints unidos con polinomios quínticos de quinto orden.</dd></dl>
-    <p>La posición y la orientación se conmutan por fases: primero se traslada con orientación constante y después se rota con la posición fija para reducir saltos de rama y riesgo de colisión.</p>
+    <h3 id="sim-title-trajectory">Trayectorias_deseadas(t)</h3><p class="sim-dialog-summary">El chart contiene los waypoints cartesianos y selecciona el tramo activo del ciclo. Devuelve posición y velocidad deseadas del TCP; la interpolación quíntica impone velocidad y aceleración nulas en los extremos.</p>
+    <dl class="sim-io"><dt>Entrada</dt><dd><code>t</code> desde Clock1 [s]</dd><dt>Salidas</dt><dd><code>x<sub>d</sub>, y<sub>d</sub>, z<sub>d</sub>, dx<sub>d</sub>, dy<sub>d</sub>, dz<sub>d</sub></code></dd><dt>Waypoints</dt><dd>Cafetera: <code>[-1.190, -0.160, 0.235] m</code>; vaso: <code>[-0.600, -0.700, 0.460] m</code>; entrega: <code>[1.000, -0.790, 0.455] m</code>.</dd></dl>
+    <p>La rama de posición avanza por aproximación, sujeción, vertido, retorno de cafetera, toma del vaso y entrega. El punto cartesiano permanece fijo durante el vertido y varias pausas de agarre; algunos giros de orientación coinciden con traslaciones. La orientación se calcula en <code>cin_inv</code>.</p>
   </dialog>
 
   <dialog class="sim-dialog" id="sim-detail-inverse" aria-labelledby="sim-title-inverse">
     <div class="sim-dialog-head"><p>SIMULINK / MATLAB FUNCTION</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
-    <h3 id="sim-title-inverse">cin_inv(px, py, pz, t)</h3><p class="sim-dialog-summary">Calcula una solución articular cerrada para la posición solicitada y la orientación determinada por la fase de la rutina.</p>
-    <dl class="sim-io"><dt>Entradas</dt><dd><code>px, py, pz</code> [m] y <code>t</code> [s]</dd><dt>Salida</dt><dd><code>q = [q₁ … q₆]ᵀ</code> [rad]</dd><dt>Orientación</dt><dd>Matriz <code>R = [n, o, a]</code>, conmutada según la fase temporal.</dd></dl>
-    <p>La solución geométrica obtiene q₁ desde el centro de muñeca, resuelve q₅ y q₆ con la orientación deseada, calcula q₂₃₄ y proyecta el problema en el plano del brazo para resolver hombro, codo y muñeca.</p>
-    <pre class="code-snippet"><code>d6 = 0.11655 + 0.163;  % brida + TCP calibrado
-q234 = q2 + q3 + q4;
-q3 = q23 - q2;
-q4 = q234 - q23;</code></pre>
-    <p class="code-caption">Extracto de parámetros y relaciones cinemáticas documentadas; no sustituye al código completo del bloque.</p>
+    <h3 id="sim-title-inverse">cin_inv(px, py, pz, t)</h3><p class="sim-dialog-summary">El MATLAB Function del modelo calcula la cinemática inversa analítica del UR12e y entrega el vector articular en radianes. La orientación deseada cambia según el tiempo del ciclo.</p>
+    <dl class="sim-io"><dt>Entradas</dt><dd><code>px, py, pz</code> [m] desde las etiquetas <code>xd, yd, zd</code>; <code>t</code> [s] desde Clock2.</dd><dt>Salida</dt><dd><code>q = [q₁ … q₆]ᵀ</code> [rad], conectado tanto a <code>Mover_UR12e</code> como a cinemática directa.</dd><dt>Orientación</dt><dd>−X hasta 17 s; giro −X→−Y entre 17–21 s; inclinación de 55° entre 21–27 s; +120° para tomar el vaso; orientación −Y durante entrega.</dd></dl>
+    <p>Resuelve q₁ desde el centro de muñeca, obtiene q₅ y q₆ con la orientación objetivo y calcula el hombro, codo y muñeca en el plano del brazo. Incluye quinticas para las transiciones Home, aproximación, orientación sobre el vaso, entrega y retorno. En la entrega usa la rama negativa de <code>S₅</code> para mantener el vaso nivelado al cruzar la singularidad.</p>
+d6 = 0.11655 + L_gripper;
+q1 = atan2(py - ay*d6, px - ax*d6) - atan2(-d4, +sqrt((px - ax*d6)^2 + (py - ay*d6)^2 - (-d4)^2));
+if t &lt; 54
+    S5 = +sqrt((-sin(q1)*nx + cos(q1)*ny)^2 + (-sin(q1)*ox + cos(q1)*oy)^2);
+else
+    S5 = -sqrt((-sin(q1)*nx + cos(q1)*ny)^2 + (-sin(q1)*ox + cos(q1)*oy)^2);
+end</code></pre>
+    <p class="code-caption">Extracto del código contenido en el chart del archivo .slx.</p>
   </dialog>
 
   <dialog class="sim-dialog" id="sim-detail-move" aria-labelledby="sim-title-move">
     <div class="sim-dialog-head"><p>SIMULINK / INTERFAZ ROBODK</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
-    <h3 id="sim-title-move">Mover_UR12e(q)</h3><p class="sim-dialog-summary">Envía el vector articular calculado a RoboDK mediante una llamada extrínseca al intérprete MATLAB.</p>
-    <dl class="sim-io"><dt>Entrada</dt><dd><code>q</code>, seis articulaciones en radianes</dd><dt>Acción</dt><dd>Llama a <code>RoboDK_moveRobot_UR12e(q)</code>; el puente convierte a grados y ejecuta <code>MoveJ</code>.</dd></dl>
-    <pre class="code-snippet"><code>function Mover_UR12e(q)
-    coder.extrinsic('RoboDK_moveRobot_UR12e');
-    RoboDK_moveRobot_UR12e(q);
-end</code></pre>
+    <h3 id="sim-title-move">Mover_UR12e(q)</h3><p class="sim-dialog-summary">El chart convierte las seis articulaciones de radianes a grados antes de llamar a la función MATLAB externa. Devuelve también el vector en grados para el bloque de visualización.</p>
+    <dl class="sim-io"><dt>Entrada</dt><dd><code>q</code>, seis articulaciones [rad]</dd><dt>Salida</dt><dd><code>q_robot1</code> [°], mostrado en el Display articular.</dd><dt>Acción</dt><dd><code>RoboDK_moveRobot_UR12e</code> ejecuta <code>robot.setJoints(q)</code>; no usa <code>MoveJ</code> en el código activo.</dd></dl>
+    <pre class="code-snippet"><code>r1_q1 = rad2deg(q(1)); r1_q2 = rad2deg(q(2));
+r1_q3 = rad2deg(q(3)); r1_q4 = rad2deg(q(4));
+r1_q5 = rad2deg(q(5)); r1_q6 = rad2deg(q(6));
+joints_r1 = [r1_q1,r1_q2,r1_q3,r1_q4,r1_q5,r1_q6];
+coder.extrinsic('RoboDK_moveRobot_UR12e');
+RoboDK_moveRobot_UR12e(joints_r1)
+q_robot1 = joints_r1;</code></pre>
   </dialog>
 
   <dialog class="sim-dialog" id="sim-detail-forward" aria-labelledby="sim-title-forward">
     <div class="sim-dialog-head"><p>SIMULINK / VERIFICACIÓN</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
-    <h3 id="sim-title-forward">cin_dir(q)</h3><p class="sim-dialog-summary">Evalúa la cinemática directa con los seis valores articulares y los parámetros DH del UR12e más el TCP de la pinza.</p>
-    <dl class="sim-io"><dt>Entrada</dt><dd><code>q = [q₁ … q₆]ᵀ</code> [rad]</dd><dt>Salida</dt><dd>Posición cartesiana del TCP <code>[x, y, z]</code> [m]</dd><dt>Uso</dt><dd>Rama de comprobación y monitorización de la pose cartesiana.</dd></dl>
-    <pre class="code-snippet"><code>T₀₆ = T₀₁ · T₁₂ · T₂₃ · T₃₄ · T₄₅ · T₅₆
-[x, y, z]ᵀ = T₀₆(1:3, 4)</code></pre>
+    <h3 id="sim-title-forward">Cinemática directa UR12e</h3><p class="sim-dialog-summary">Este subsistema aplica la transformación DH estándar a las seis articulaciones para calcular la posición del TCP. Su salida alimenta las lecturas cartesianas, el gráfico 3D y las señales de convergencia.</p>
+    <dl class="sim-io"><dt>Entrada</dt><dd><code>q = [q₁ … q₆]ᵀ</code> [rad], compartido desde <code>cin_inv</code>.</dd><dt>Salidas</dt><dd><code>x, y, z</code> [m], enviadas a los Displays y señales de convergencia.</dd><dt>TCP</dt><dd><code>d₆ = 0.11655 + 0.163 = 0.27955 m</code>, incluyendo el centro de agarre.</dd></dl>
+    <p>El modelo contiene un bloque <code>3D Graph</code> comentado; no forma parte de la ruta activa de monitorización.</p>
+    <pre class="code-snippet"><code>CD_UR12e = T01 * T12 * T23 * T34 * T45 * T56;
+x = CD_UR12e(1,4);
+y = CD_UR12e(2,4);
+z = CD_UR12e(3,4);</code></pre>
   </dialog>
 
   <dialog class="sim-dialog" id="sim-detail-gripper" aria-labelledby="sim-title-gripper">
     <div class="sim-dialog-head"><p>SIMULINK / MATLAB FUNCTION</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
-    <h3 id="sim-title-gripper">Control_Gripper(t)</h3><p class="sim-dialog-summary">Programa la apertura de los dedos en milímetros y emite eventos para reiniciar la escena, sujetar o liberar cada objeto.</p>
-    <dl class="sim-io"><dt>Entrada</dt><dd><code>t</code>, tiempo de simulación</dd><dt>Salida API</dt><dd><code>RoboDK_gripper(apertura_mm, estado_agarre)</code></dd><dt>Estados</dt><dd><code>-1</code> reinicio; <code>1/2</code> cafetera; <code>3/4</code> vaso.</dd></dl>
+    <h3 id="sim-title-gripper">Control_Gripper(t)</h3><p class="sim-dialog-summary">El chart programa la apertura de la pinza y emite cuatro eventos de acoplamiento. No implementa un estado de reinicio: el estado 0 significa que no hay un evento de agarre.</p>
+    <dl class="sim-io"><dt>Entrada</dt><dd><code>t</code> desde Clock1 [s]</dd><dt>Salida API</dt><dd><code>RoboDK_gripper(apertura_mm, estado_agarre)</code>, llamada en cada paso.</dd><dt>Estados</dt><dd>1: 10.5–38 s; 2: 38–39 s; 3: 50.5–64.5 s; 4: 64.5–65.5 s. Son niveles mantenidos, no pulsos únicos.</dd><dt>Apertura</dt><dd>140 mm abierta; 40 mm cafetera; 60 mm vaso.</dd></dl>
     <pre class="code-snippet"><code>function Control_Gripper(t)
 coder.extrinsic('RoboDK_gripper');
 estado_agarre = 0;
-if t &lt; 0.25
-    apertura_mm = 140; estado_agarre = -1;
-elseif t &lt; 8.0
+if t &lt; 9.5
     apertura_mm = 140;
-elseif t &lt; 9.0
-    apertura_mm = 140 + (40 - 140) * ((t - 8.0) / 1.0);
-elseif t &lt; 38.5
+elseif t &lt; 10.5
+    apertura_mm = 140 + (40 - 140) * ((t - 9.5) / 1.0);
+elseif t &lt; 38.0
     apertura_mm = 40; estado_agarre = 1;
-elseif t &lt; 39.5
-    apertura_mm = 40 + (140 - 40) * ((t - 38.5) / 1.0);
+elseif t &lt; 39.0
+    apertura_mm = 40 + (140 - 40) * ((t - 38.0) / 1.0);
     estado_agarre = 2;
-elseif t &lt; 47.5
-    apertura_mm = 140 + (60 - 140) * ((t - 46.5) / 1.0);
+elseif t &lt; 49.5
+    apertura_mm = 140;
+elseif t &lt; 50.5
+    apertura_mm = 140 + (60 - 140) * ((t - 49.5) / 1.0);
 elseif t &lt; 64.5
     apertura_mm = 60; estado_agarre = 3;
 elseif t &lt; 65.5
@@ -152,31 +164,25 @@ else
 end
 RoboDK_gripper(apertura_mm, estado_agarre);
 end</code></pre>
-    <p class="code-caption">Bloque MATLAB Function de control temporal de la pinza.</p>
-  </dialog>
-
-  <dialog class="sim-dialog" id="sim-detail-robodk" aria-labelledby="sim-title-robodk">
-    <div class="sim-dialog-head"><p>ENTORNO DE SIMULACIÓN</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
-    <h3 id="sim-title-robodk">RoboDK · estación barista</h3><p class="sim-dialog-summary">Escena 3D y destino de las llamadas de articulación y pinza realizadas desde MATLAB.</p>
-    <dl class="sim-io"><dt>Robot</dt><dd>UR12e, 6 GDL</dd><dt>Mecanismo</dt><dd>RobotiQ 2F-140; 140 mm abierto, 0 mm cerrado.</dd><dt>Objetos</dt><dd>Cafetera y vaso bajo marcos de referencia dedicados.</dd><dt>Acoplamiento</dt><dd><code>setParentStatic</code> para sujetar y liberar objetos; <code>setJoints(apertura_mm)</code> para el mecanismo.</dd></dl>
+    <p class="code-caption">Código del chart incorporado en el modelo Simulink.</p>
   </dialog>
 
   <section class="report-section report-method" id="rutina">
     <div class="report-section-label"><span>03</span><span>SECUENCIA DE OPERACIÓN</span></div>
     <div class="report-section-content">
       <h2>Ciclo barista · 74 s</h2>
-      <p class="section-lead">La separación temporal entre traslaciones y giros mantiene una orientación controlada durante el paso sobre la barra.</p>
+      <p class="section-lead">Fases y eventos tomados de los charts del modelo. Las transiciones de posición y articulación se interpolan con polinomios quínticos.</p>
       <div class="timeline-table">
         <div class="timeline-row timeline-head"><span>TIEMPO [s]</span><span>ETAPA</span><span>ACCIÓN Y ESTADO</span></div>
-        <div class="timeline-row"><span>0.00–0.25</span><strong>Inicialización</strong><span>Restaurar cafetera y vaso; Home [0, −90, −90, 0, 90, 0]°; pinza 140 mm.</span></div>
-        <div class="timeline-row"><span>0.25–5.00</span><strong>Salida de Home</strong><span>Giro de base en alto; después descenso frente a la cafetera.</span></div>
-        <div class="timeline-row"><span>5.00–9.00</span><strong>Aproximar y agarrar</strong><span>Aproximación al asa; cierre lineal 140 → 40 mm; evento 1 a 9 s.</span></div>
-        <div class="timeline-row"><span>9.00–20.00</span><strong>Traslado de cafetera</strong><span>Elevar en +Z y cruzar sobre la barra con orientación fija −X.</span></div>
-        <div class="timeline-row"><span>20.00–26.00</span><strong>Vertido</strong><span>Giro −X → −Y (20–21.5 s); inclinación 45° (21.5–24.5 s); retorno a −X.</span></div>
-        <div class="timeline-row"><span>26.00–39.50</span><strong>Devolver cafetera</strong><span>Regresar a su pose; liberar de 40 → 140 mm; evento 2 a 38.5 s.</span></div>
-        <div class="timeline-row"><span>39.50–47.50</span><strong>Tomar el vaso</strong><span>Retirada y giro en alto; cierre 140 → 60 mm; evento 3 a 47.5 s.</span></div>
-        <div class="timeline-row"><span>47.50–64.50</span><strong>Trasladar a entrega</strong><span>Elevar y transportar nivelado hacia P_entrega = [1.00, −0.75, 0.42] m.</span></div>
-        <div class="timeline-row"><span>64.50–74.00</span><strong>Depositar y volver</strong><span>Evento 4; abrir pinza a 140 mm y retornar a Home.</span></div>
+        <div class="timeline-row"><span>0–5</span><strong>Salida de Home</strong><span>Transición articular Home → q_paso (0–2.5 s) y q_paso → solución de cin_inv (2.5–5 s); TCP en P_arriba.</span></div>
+        <div class="timeline-row"><span>5–9.5</span><strong>Aproximación a cafetera</strong><span>Descenso a P_frente y avance a P_cafetera, con orientación fija hacia −X.</span></div>
+        <div class="timeline-row"><span>9.5–17</span><strong>Sujetar y elevar cafetera</strong><span>Cierre de 140 → 40 mm (9.5–10.5 s); evento 1 a 10.5 s. Jalar y elevar para librar la barra.</span></div>
+        <div class="timeline-row"><span>17–27</span><strong>Traslado y vertido</strong><span>Giro −X → −Y (17–21 s); inclinación de 55° (21–23.5 s), pausa y retorno hasta 27 s.</span></div>
+        <div class="timeline-row"><span>27–39.5</span><strong>Devolver cafetera</strong><span>Reorientación hacia −X y retorno a P_cafetera; evento 2 libera la cafetera a 38 s.</span></div>
+        <div class="timeline-row"><span>39.5–49.5</span><strong>Aproximación al vaso</strong><span>Retirada y ascenso; transición articular hacia la orientación +120° (43.5–47.5 s); descenso al vaso.</span></div>
+        <div class="timeline-row"><span>49.5–58</span><strong>Tomar y elevar vaso</strong><span>Cierre de 140 → 60 mm; evento 3 a 50.5 s. Eleva hasta P_vaso_final y transiciona a la rama de entrega.</span></div>
+        <div class="timeline-row"><span>58–66</span><strong>Transportar y entregar</strong><span>Paso intermedio y traslado a P_entrega = [1.000, −0.790, 0.455] m; evento 4 libera a 64.5 s.</span></div>
+        <div class="timeline-row"><span>66–74</span><strong>Retirada y retorno a Home</strong><span>Eleva el TCP; interpolación articular a Home entre 68–72 s y permanencia hasta el fin.</span></div>
       </div>
     </div>
   </section>

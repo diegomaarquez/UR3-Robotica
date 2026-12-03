@@ -16,8 +16,8 @@ permalink: /proyecto/
     <h2>De la cafetera<br>a la <span class="serif-italic">entrega.</span></h2>
     <div class="prose">
       <p>El sistema automatiza una rutina de preparación y entrega. El UR12e parte de Home, toma una jarra por el asa, la traslada sobre un vaso y realiza la inclinación de vertido. Después devuelve y libera la jarra, agarra el vaso, lo transporta hasta una zona de entrega y retorna a Home.</p>
-      <p>La simulación física y visual se ejecuta en RoboDK. Simulink genera referencias temporales y articulares; funciones MATLAB conectan el modelo con el robot y el mecanismo de pinza mediante la API Robolink.</p>
-      <p>La arquitectura está organizada para separar posición, orientación, movimiento articular y eventos de agarre, reduciendo interferencias con la barra y el mobiliario de la estación.</p>
+      <p>La simulación visual se ejecuta en RoboDK. Simulink genera referencias cartesianas y articulares; funciones MATLAB conectan el modelo con el robot y el mecanismo de pinza mediante la API Robolink. El archivo conserva algunas etiquetas gráficas históricas «UR3», aunque las funciones y parámetros cinemáticos corresponden al UR12e.</p>
+      <p>La arquitectura separa la generación de posición cartesiana, la orientación por fase, el cálculo articular y los eventos de agarre; algunas rotaciones coinciden con traslaciones mientras otras se ejecutan con el TCP fijo para reducir interferencias con la barra.</p>
     </div>
   </div>
 </section>
@@ -35,7 +35,7 @@ permalink: /proyecto/
   <div class="section-kicker"><span>COMPONENTES</span><span class="kicker-line"></span><span>ESPECIFICACIÓN DE LA CELDA</span></div>
   <div class="detail-grid">
     <article><span class="detail-number">ROBOT</span><h3>UR12e</h3><p>Manipulador serial de seis articulaciones rotacionales. El vector articular se representa como q = [q₁ … q₆]ᵀ en radianes dentro de la cinemática.</p></article>
-    <article><span class="detail-number">HERRAMIENTA</span><h3>RobotiQ 2F-140</h3><p>Pinza paralela con apertura controlada en milímetros. El TCP calibrado añade 0.163 m desde la brida al centro de agarre.</p></article>
+    <article><span class="detail-number">HERRAMIENTA</span><h3>RobotiQ 2F-140</h3><p>Pinza paralela con apertura controlada en milímetros. El ciclo usa 140 mm abierta, 40 mm al sujetar la cafetera y 60 mm al sujetar el vaso. El TCP calibrado añade 0.163 m desde la brida al centro de agarre.</p></article>
     <article><span class="detail-number">SIMULACIÓN</span><h3>RoboDK + Simulink</h3><p>RoboDK mantiene la escena y la cinemática visual; Simulink ejecuta la rutina temporal y MATLAB sirve de puente entre ambos entornos.</p></article>
   </div>
 </section>
@@ -64,9 +64,9 @@ permalink: /proyecto/
 <section class="section detail-section">
   <div class="section-kicker"><span>INTERACCIÓN DE OBJETOS</span><span class="kicker-line"></span><span>PINZA Y REFERENCIAS</span></div>
   <div class="detail-grid">
-    <article><span class="detail-number">APERTURA</span><h3>Escala de pinza</h3><p>140 mm corresponde a apertura completa; el mecanismo se acciona con <code>gripper.setJoints(apertura_mm)</code>, no con MoveJ.</p></article>
-    <article><span class="detail-number">AGARRE</span><h3>Jarra y vaso</h3><p>Al agarrar, el objeto cambia de padre a la pinza con <code>setParentStatic(gripper)</code>; al soltar, regresa a su marco o al marco de entrega.</p></article>
-    <article><span class="detail-number">ESTACIÓN</span><h3>Persistencia de pose</h3><p>El estado de reinicio devuelve los objetos a sus poses iniciales guardadas, incluso si una simulación anterior se interrumpió.</p></article>
+    <article><span class="detail-number">APERTURA</span><h3>Escala de pinza</h3><p>El bloque usa 140 mm abierta, 40 mm para la cafetera y 60 mm para el vaso. El mecanismo se acciona con <code>gripper.setJoints(apertura_mm)</code>.</p></article>
+    <article><span class="detail-number">AGARRE</span><h3>Jarra y vaso</h3><p>Los eventos 1 y 3 cambian el padre del objeto a la pinza con <code>setParentStatic(gripper)</code>; los eventos 2 y 4 lo devuelven a su referencia o a la zona de entrega.</p></article>
+    <article><span class="detail-number">ESTACIÓN</span><h3>Recuperación manual</h3><p>El código no implementa un evento de reinicio ni restaura poses iniciales guardadas. Si se detiene el ciclo antes de liberar los objetos, hay que reubicarlos en RoboDK antes de volver a ejecutar.</p></article>
   </div>
 </section>
 <section class="page-next"><a href="{{ '/trayectorias/' | relative_url }}"><span>SIGUIENTE · 02</span><strong>Modelo cinemático y trayectorias <span aria-hidden="true">↗</span></strong></a></section>
