@@ -1,6 +1,6 @@
-# Café & Código — UR3 Robotica
+# UR3 Barista — Informe de práctica
 
-Sitio del proyecto de planificación de trayectorias para un UR3 barista.
+Sitio e informe académico para la práctica de planificación de trayectorias de un UR3 en una tarea de preparación de café.
 
 ## Sitio
 
