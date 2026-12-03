@@ -76,6 +76,14 @@ permalink: /proyecto/
       <p>El video muestra una demostración visual del proyecto. La estación de RoboDK y los modelos fuente se incluyen por separado para consultar o reutilizar los recursos del entorno.</p>
     </div>
   </div>
+  <div class="section-kicker"><span>ESTACIÓN INMERSIVA</span><span class="kicker-line"></span><span>ROBODK FOR WEB</span></div>
+  <figure class="robodk-embed">
+    <iframe src="https://web.robodk.com/lnk/3132343639233933" title="Visor inmersivo de la estación robotizada en RoboDK" loading="lazy" allow="fullscreen" allowfullscreen>
+      <p>El navegador no puede mostrar el visor integrado. <a href="https://web.robodk.com/lnk/3132343639233933" target="_blank" rel="noopener noreferrer">Abrir la estación en RoboDK for Web</a>.</p>
+    </iframe>
+    <figcaption>Explora la estación 3D interactiva. El visor se sirve desde RoboDK for Web y requiere conexión a internet.</figcaption>
+  </figure>
+  <p class="robodk-embed-link"><a class="underlined-link" href="https://web.robodk.com/lnk/3132343639233933" target="_blank" rel="noopener noreferrer">Abrir el visor en una pestaña nueva <span aria-hidden="true">↗</span></a></p>
   <figure class="demo-video-figure">
     <video class="demo-video" controls preload="metadata" playsinline aria-label="Video demo de la celda robotizada barista">
       <source src="https://raw.githubusercontent.com/diegomaarquez/UR3-Robotica/main/demo.mp4" type="video/mp4">
@@ -95,7 +103,7 @@ permalink: /proyecto/
       <span class="detail-number">OBJETOS DEL CICLO</span>
       <h3>Cafetera y vaso</h3>
       <p><code>restaurant_style_coffee_carafe_low_poly.obj</code> y <code>starbucks_paper_cup.obj</code> contienen geometría 3D en formato OBJ. Sus archivos MTL guardan materiales; el vaso incluye además una textura PNG.</p>
-      <a class="underlined-link" href="https://github.com/diegomaarquez/UR3-Robotica/tree/main/Modelos">Explorar Modelos/ <span aria-hidden="true">↗</span></a>
+      <a class="underlined-link" href="{{ '/modelos/' | relative_url }}">Explorar modelos 3D <span aria-hidden="true">↗</span></a>
     </article>
     <article>
       <span class="detail-number">ENTORNO DE CAFETERÍA</span>
@@ -107,7 +115,7 @@ permalink: /proyecto/
       <span class="detail-number">MODELOS COMPLEMENTARIOS</span>
       <h3>Archivos GLB</h3>
       <p><code>chef_hat.glb</code>, <code>man_in_suit.glb</code> y <code>mostache.glb</code> son modelos 3D complementarios. Se documentan como recursos disponibles; su presencia en la carpeta no implica que estén instanciados en la estación.</p>
-      <a class="underlined-link" href="https://github.com/diegomaarquez/UR3-Robotica/tree/main/Modelos">Consultar archivos 3D <span aria-hidden="true">↗</span></a>
+      <a class="underlined-link" href="{{ '/modelos/' | relative_url }}">Abrir visores 3D <span aria-hidden="true">↗</span></a>
     </article>
   </div>
 </section>
