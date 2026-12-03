@@ -1,0 +1,11 @@
+title: Café & Código
+description: Un UR3 barista y la planificación de sus trayectorias.
+lang: es
+url: https://diegomaarquez.github.io
+baseurl: /UR3-Robotica
+markdown: kramdown
+permalink: pretty
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
