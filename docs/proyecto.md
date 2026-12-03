@@ -68,6 +68,50 @@ permalink: /proyecto/
   </div>
 </section>
 
+<section class="section article-section" id="demo-recursos">
+  <div class="section-kicker"><span>DEMO Y RECURSOS</span><span class="kicker-line"></span><span>ESTACIÓN · VIDEO · MODELOS 3D</span></div>
+  <div class="article-grid">
+    <h2>La celda<br><span class="serif-italic">en acción.</span></h2>
+    <div class="prose">
+      <p>El video muestra una demostración visual del proyecto. La estación de RoboDK y los modelos fuente se incluyen por separado para consultar o reutilizar los recursos del entorno.</p>
+    </div>
+  </div>
+  <figure class="demo-video-figure">
+    <video class="demo-video" controls preload="metadata" playsinline aria-label="Video demo de la celda robotizada barista">
+      <source src="https://raw.githubusercontent.com/diegomaarquez/UR3-Robotica/main/demo.mp4" type="video/mp4">
+      Tu navegador no puede reproducir este video. <a href="https://github.com/diegomaarquez/UR3-Robotica/blob/main/demo.mp4">Abrir demo.mp4</a>.
+    </video>
+    <figcaption><span>VIDEO DEMO · MP4</span>Demostración visual de la celda robotizada.</figcaption>
+  </figure>
+
+  <div class="detail-grid resource-grid">
+    <article>
+      <span class="detail-number">ESTACIÓN ROBODK</span>
+      <h3><code>Estacion.rdk</code></h3>
+      <p>Archivo de estación para abrir en RoboDK y consultar la escena de trabajo. Los nombres de robot, pinza, referencias y objetos deben coincidir con los que esperan los scripts MATLAB.</p>
+      <a class="underlined-link" href="https://github.com/diegomaarquez/UR3-Robotica/raw/refs/heads/main/Estacion.rdk">Descargar Estacion.rdk <span aria-hidden="true">↗</span></a>
+    </article>
+    <article>
+      <span class="detail-number">OBJETOS DEL CICLO</span>
+      <h3>Cafetera y vaso</h3>
+      <p><code>restaurant_style_coffee_carafe_low_poly.obj</code> y <code>starbucks_paper_cup.obj</code> contienen geometría 3D en formato OBJ. Sus archivos MTL guardan materiales; el vaso incluye además una textura PNG.</p>
+      <a class="underlined-link" href="https://github.com/diegomaarquez/UR3-Robotica/tree/main/Modelos">Explorar Modelos/ <span aria-hidden="true">↗</span></a>
+    </article>
+    <article>
+      <span class="detail-number">ENTORNO DE CAFETERÍA</span>
+      <h3>Modelo modular</h3>
+      <p><code>cafeteria-modular-einst-buck/</code> reúne el modelo OBJ/MTL de la cafetería, texturas y mapas de superficie. También incluye los archivos fuente y un archivo RAR del modelo original.</p>
+      <a class="underlined-link" href="https://github.com/diegomaarquez/UR3-Robotica/tree/main/Modelos/cafeteria-modular-einst-buck">Ver modelo y texturas <span aria-hidden="true">↗</span></a>
+    </article>
+    <article>
+      <span class="detail-number">MODELOS COMPLEMENTARIOS</span>
+      <h3>Archivos GLB</h3>
+      <p><code>chef_hat.glb</code>, <code>man_in_suit.glb</code> y <code>mostache.glb</code> son modelos 3D complementarios. Se documentan como recursos disponibles; su presencia en la carpeta no implica que estén instanciados en la estación.</p>
+      <a class="underlined-link" href="https://github.com/diegomaarquez/UR3-Robotica/tree/main/Modelos">Consultar archivos 3D <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
+
 <section class="section article-section">
   <div class="section-kicker"><span>JERARQUÍA DE ESCENA</span><span class="kicker-line"></span><span>ÁRBOL DE ÍTEMS ROBODK</span></div>
   <div class="article-grid">
