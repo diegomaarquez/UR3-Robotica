@@ -1,18 +1,18 @@
 ---
 layout: default
 title: Documentación
-description: Bitácora y documentación de la práctica del UR3 barista.
+description: Registro de pruebas, resultados y documentación técnica de la práctica del UR3.
 permalink: /documentacion/
 ---
 <section class="page-hero">
-  <p class="eyebrow"><span class="status-dot"></span> 03 / BITÁCORA</p>
-  <h1>Todo empieza<br>con una <span class="highlight">nota.</span></h1>
-  <p>El espacio de documentación para registrar decisiones, pruebas y aprendizajes de la práctica.</p>
+  <p class="eyebrow"><span class="status-dot"></span> 03 / RESULTADOS Y DOCUMENTACIÓN</p>
+  <h1>Registro de<br><span class="highlight">resultados.</span></h1>
+  <p>Resultados experimentales, configuración del sistema y observaciones de la práctica.</p>
 </section>
 <section class="section article-section">
-  <div class="section-kicker"><span>CONTENIDO</span><span class="kicker-line"></span><span>UNA BITÁCORA ABIERTA</span></div>
+  <div class="section-kicker"><span>REGISTRO TÉCNICO</span><span class="kicker-line"></span><span>DATOS Y EVIDENCIAS</span></div>
   <div class="article-grid">
-    <h2>La práctica,<br>paso a <span class="serif-italic">paso.</span></h2>
+    <h2>Contenido<br>por <span class="serif-italic">documentar.</span></h2>
     <div class="prose">
       <p>Esta sección está preparada para reunir la documentación técnica conforme se desarrolle el trabajo. Así se evita dar por implementados componentes, herramientas o resultados que todavía no se han especificado.</p>
       <ul class="doc-checklist">
@@ -26,9 +26,4 @@ permalink: /documentacion/
     </div>
   </div>
 </section>
-<section class="closing-cta compact-cta">
-  <span class="eyebrow">EL SIGUIENTE PASO</span>
-  <h2>Del papel<br><span>a la taza.</span></h2>
-  <a class="button button-cream" href="{{ '/trayectorias/' | relative_url }}">Volver a trayectorias <span aria-hidden="true">↗</span></a>
-  <span class="closing-spark" aria-hidden="true">✳</span>
-</section>
+<section class="page-next"><a href="{{ '/trayectorias/' | relative_url }}"><span>SECCIÓN ANTERIOR · 02</span><strong>Metodología de planificación <span aria-hidden="true">↗</span></strong></a></section>

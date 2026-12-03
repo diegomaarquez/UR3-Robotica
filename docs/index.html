@@ -1,135 +1,91 @@
 ---
 layout: default
-title: Informe
-description: Informe universitario de planificación de trayectorias para un robot UR3 en una tarea de preparación de café.
+title: Informe técnico
+description: Informe técnico de práctica universitaria sobre planificación de trayectorias para un robot manipulador UR3.
 ---
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="status-dot"></span> INFORME DE PRÁCTICA · ROBÓTICA</p>
-    <h1>Planificación de trayectorias<br>para un <span class="highlight">UR3 barista.</span></h1>
-    <p class="hero-intro">Este informe estudia la planificación del movimiento de un brazo robótico UR3 en una tarea inspirada en la preparación de café. El caso práctico permite analizar objetivos, recorridos y validación del movimiento.</p>
-    <div class="hero-actions">
-      <a class="button button-dark" href="{{ '/proyecto/' | relative_url }}">Planteamiento <span aria-hidden="true">↗</span></a>
-      <a class="text-link" href="{{ '/trayectorias/' | relative_url }}">Ver metodología <span aria-hidden="true">→</span></a>
+<article class="report">
+  <header class="report-cover">
+    <div class="report-cover-copy">
+      <p class="report-kicker"><span class="status-dot"></span> INFORME TÉCNICO <span class="report-kicker-divider">/</span> PRÁCTICA DE ROBÓTICA</p>
+      <p class="report-number">DOCUMENTO 01 <span>·</span> MANIPULACIÓN ROBÓTICA</p>
+      <h1>Planificación de trayectorias en un <span>manipulador UR3</span></h1>
+      <p class="report-subtitle">Aplicación a una tarea de preparación de café</p>
+      <p class="report-abstract">Este trabajo aborda la definición y planificación del movimiento de un robot colaborativo de seis grados de libertad. La tarea de preparación de café se emplea como caso de estudio para organizar poses objetivo, analizar el recorrido y documentar su validación.</p>
+      <a class="report-link" href="{{ '/proyecto/' | relative_url }}">Consultar planteamiento y alcance <span aria-hidden="true">→</span></a>
     </div>
-    <div class="hero-meta"><span>PLATAFORMA · UNIVERSAL ROBOTS UR3</span><span class="meta-divider"></span><span>ÁREA · PLANIFICACIÓN DE MOVIMIENTO</span></div>
-  </div>
 
-  <div class="hero-art" aria-label="Ilustración conceptual de un brazo robótico junto a una taza" role="img">
-    <div class="art-label label-top"><span>ESQUEMA CONCEPTUAL</span><span>UR3 · 6 EJES</span></div>
-    <svg class="robot-scene" viewBox="0 0 640 560" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="arm" x1="180" y1="110" x2="442" y2="393" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#FFF8EC"/><stop offset="1" stop-color="#D9C8AD"/>
-        </linearGradient>
-        <linearGradient id="cup" x1="399" y1="377" x2="523" y2="489" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#FF7048"/><stop offset="1" stop-color="#D84A2B"/>
-        </linearGradient>
-      </defs>
-      <circle cx="326" cy="277" r="217" stroke="#E8DCCB" stroke-dasharray="3 9"/>
-      <circle cx="326" cy="277" r="166" stroke="#E8DCCB" stroke-dasharray="3 9"/>
-      <path class="orbit orbit-one" d="M116 225C162 74 357 25 480 126"/>
-      <path class="orbit orbit-two" d="M148 386C247 476 426 448 495 350"/>
-      <path d="M324 73C324 73 306 97 306 109C306 119 314 127 324 127C334 127 342 119 342 109C342 97 324 73 324 73Z" fill="#F36D47"/>
-      <path d="M493 178C493 178 477 198 477 208C477 217 484 224 493 224C502 224 509 217 509 208C509 198 493 178 493 178Z" fill="#F1A148"/>
-      <ellipse cx="273" cy="453" rx="162" ry="25" fill="#D9C9B5" fill-opacity=".55"/>
-      <path d="M214 422H354L342 452C338 462 328 469 317 469H251C240 469 230 462 226 452L214 422Z" fill="#33271F"/>
-      <ellipse cx="284" cy="420" rx="71" ry="15" fill="#4B392D"/>
-      <ellipse cx="284" cy="418" rx="52" ry="8" fill="#F3E4CA"/>
-      <path d="M282 419C282 419 268 416 264 420C260 425 271 428 278 424C284 421 296 416 302 421" stroke="#AF6945" stroke-width="3" stroke-linecap="round"/>
-      <path d="M450 373H518L511 444C510 453 503 460 494 460H473C464 460 457 453 456 444L450 373Z" fill="url(#cup)"/>
-      <path d="M517 389H531C545 389 550 400 546 413C542 426 532 429 514 427" stroke="#D84A2B" stroke-width="11" stroke-linecap="round"/>
-      <ellipse cx="484" cy="374" rx="34" ry="8" fill="#FF9B71"/>
-      <ellipse cx="484" cy="375" rx="25" ry="5" fill="#64432F"/>
-      <path d="M473 373C473 373 479 370 485 373C490 376 495 371 499 373" stroke="#F0CF9C" stroke-width="2" stroke-linecap="round"/>
-      <path d="M224 97L307 134L371 245L432 292" stroke="#A99478" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M224 97L307 134L371 245L432 292" stroke="url(#arm)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M224 97L307 134L371 245L432 292" stroke="#FFF9F0" stroke-opacity=".82" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="224" cy="97" r="34" fill="#B8A58C"/>
-      <circle cx="224" cy="97" r="28" fill="#F5EBDD"/>
-      <circle cx="224" cy="97" r="12" fill="#E2744E"/>
-      <circle cx="307" cy="134" r="33" fill="#B8A58C"/>
-      <circle cx="307" cy="134" r="26" fill="#F5EBDD"/>
-      <circle cx="307" cy="134" r="11" fill="#E2744E"/>
-      <circle cx="371" cy="245" r="31" fill="#B8A58C"/>
-      <circle cx="371" cy="245" r="24" fill="#F5EBDD"/>
-      <circle cx="371" cy="245" r="10" fill="#E2744E"/>
-      <circle cx="432" cy="292" r="24" fill="#B8A58C"/>
-      <circle cx="432" cy="292" r="18" fill="#F5EBDD"/>
-      <circle cx="432" cy="292" r="7" fill="#E2744E"/>
-      <path d="M432 292L448 318L466 327" stroke="#F5EBDD" stroke-width="12" stroke-linecap="round"/>
-      <path d="M463 324L457 344M472 326L468 347" stroke="#33271F" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="142" cy="298" r="5" fill="#F36D47"/>
-      <circle cx="494" cy="277" r="4" fill="#F36D47"/>
-    </svg>
-    <div class="art-caption"><span class="caption-icon">↗</span><span>Objetivos y<br>recorrido.</span></div>
-    <div class="art-label label-bottom"><span>TAREA DE ESTUDIO</span><span>ROBOT COLABORATIVO</span></div>
-  </div>
-  <div class="hero-index"><span>01</span><span class="index-line"></span><span>04</span></div>
-</section>
+    <figure class="technical-figure">
+      <div class="figure-heading"><span>FIG. 01</span><span>REPRESENTACIÓN CONCEPTUAL</span></div>
+      <svg class="trajectory-plot" viewBox="0 0 520 370" role="img" aria-labelledby="plot-title plot-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="plot-title">Esquema conceptual de una trayectoria robótica</title>
+        <desc id="plot-desc">Ejes cartesianos y curva de trayectoria ilustrativa entre una pose inicial, un punto intermedio y una pose objetivo. No representa datos medidos.</desc>
+        <defs>
+          <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M32 0H0V32" fill="none" stroke="#293640" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect x="34" y="20" width="450" height="300" fill="url(#grid)" stroke="#35424c"/>
+        <path d="M85 274H441M85 274V56M85 274L45 305" class="plot-axis"/>
+        <path d="M441 274l-9-5v10zM85 56l-5 9h10zM45 305l2-10 7 7z" fill="#91a2ae"/>
+        <text x="449" y="280" class="plot-label">X</text>
+        <text x="80" y="46" class="plot-label">Z</text>
+        <text x="31" y="322" class="plot-label">Y</text>
+        <path d="M111 240C154 232 158 166 221 165S299 229 326 171 378 95 416 113" class="plot-path"/>
+        <path d="M111 240C154 232 158 166 221 165S299 229 326 171 378 95 416 113" class="plot-path-glow"/>
+        <circle cx="111" cy="240" r="6" class="plot-point"/>
+        <circle cx="221" cy="165" r="6" class="plot-point"/>
+        <circle cx="326" cy="171" r="6" class="plot-point"/>
+        <circle cx="416" cy="113" r="7" class="plot-target"/>
+        <text x="93" y="263" class="plot-note">q₀</text>
+        <text x="209" y="150" class="plot-note">q₁</text>
+        <text x="402" y="96" class="plot-note">qf</text>
+        <text x="38" y="350" class="plot-foot">TRAZA ILUSTRATIVA · SIN DATOS EXPERIMENTALES</text>
+      </svg>
+      <figcaption>Esquema de poses y trayectoria · no a escala</figcaption>
+    </figure>
 
-<section class="ticker" aria-label="Áreas del informe">
-  <div class="ticker-track" aria-hidden="true">
-    <span>ROBÓTICA COLABORATIVA</span><b>✳</b><span>PLANIFICACIÓN DE TRAYECTORIAS</span><b>✳</b><span>MODELADO DEL MOVIMIENTO</span><b>✳</b><span>ROBÓTICA COLABORATIVA</span><b>✳</b><span>PLANIFICACIÓN DE TRAYECTORIAS</span><b>✳</b><span>MODELADO DEL MOVIMIENTO</span><b>✳</b>
-  </div>
-</section>
+    <div class="report-index"><span>ÁREA</span><strong>ROBÓTICA</strong><span class="index-separator"></span><span>SISTEMA</span><strong>UR3 · 6 GDL</strong></div>
+  </header>
 
-<section class="section intro-section">
-  <div class="section-kicker"><span>01 / PLANTEAMIENTO</span><span class="kicker-line"></span><span>CONTEXTO Y OBJETIVOS</span></div>
-  <div class="intro-grid">
-    <h2>Una tarea real<br>para estudiar el <span class="serif-italic">movimiento.</span></h2>
-    <div class="intro-copy">
-      <p>La preparación de café se utiliza como contexto para formular una tarea robótica con objetivos y restricciones espaciales.</p>
-      <p>El informe aborda cómo planificar el movimiento de un brazo <strong>UR3</strong> entre poses relevantes y cómo documentar la validación de la trayectoria en el entorno de la práctica.</p>
-      <a class="underlined-link" href="{{ '/proyecto/' | relative_url }}">Leer el planteamiento <span aria-hidden="true">↗</span></a>
+  <section class="report-facts" aria-label="Ficha técnica del trabajo">
+    <div><span>PLATAFORMA</span><strong>Universal Robots UR3</strong></div>
+    <div><span>TIPO DE SISTEMA</span><strong>Manipulador serial</strong></div>
+    <div><span>PROBLEMA</span><strong>Planificación de trayectorias</strong></div>
+    <div><span>CASO DE ESTUDIO</span><strong>Tarea de preparación de café</strong></div>
+  </section>
+
+  <section class="report-section report-summary" id="resumen">
+    <div class="report-section-label"><span>01</span><span>RESUMEN Y OBJETIVOS</span></div>
+    <div class="report-section-content">
+      <h2>Objetivo del trabajo</h2>
+      <p>Estudiar el proceso de planificación de movimiento para un robot UR3 mediante una tarea de manipulación definida en el espacio de trabajo. El caso del café proporciona el contexto de aplicación; el análisis se centra en el robot, sus poses y la trayectoria entre ellas.</p>
+      <div class="objective-box">
+        <span class="objective-symbol" aria-hidden="true">∑</span>
+        <div><strong>Alcance de esta memoria</strong><p>Definición de la tarea, planteamiento de la planificación y registro de pruebas. Los parámetros, herramientas y resultados se incorporarán una vez confirmados durante la práctica.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section process-section">
-  <div class="section-kicker"><span>02 / METODOLOGÍA</span><span class="kicker-line"></span><span>ETAPAS DE TRABAJO</span></div>
-  <div class="process-heading"><h2>Del problema<br>a una trayectoria <span class="serif-italic">validada.</span></h2><p>El informe organiza el trabajo en etapas para hacer explícitos el planteamiento, las decisiones y las pruebas.</p></div>
-  <div class="process-grid">
-    <article class="process-card">
-      <span class="card-number">01</span><div class="card-icon" aria-hidden="true">⌖</div>
-      <h3>Modelar</h3><p>Describir la tarea, las poses de interés y el entorno de trabajo del robot.</p>
-      <span class="card-tag">PLANTEAMIENTO</span>
-    </article>
-    <article class="process-card card-featured">
-      <span class="card-number">02</span><div class="card-icon" aria-hidden="true">⌁</div>
-      <h3>Planificar</h3><p>Determinar una trayectoria entre las poses definidas y documentar los criterios utilizados.</p>
-      <span class="card-tag">MÉTODO</span>
-    </article>
-    <article class="process-card">
-      <span class="card-number">03</span><div class="card-icon" aria-hidden="true">↗</div>
-      <h3>Validar</h3><p>Registrar las pruebas realizadas y analizar el movimiento observado en el entorno de la práctica.</p>
-      <span class="card-tag">RESULTADOS</span>
-    </article>
-  </div>
-</section>
-
-<section class="quote-band">
-  <div class="quote-mark" aria-hidden="true">“</div>
-  <p>Planificar no es solo llegar.<br><span>Es justificar el recorrido.</span></p>
-  <span class="quote-note">OBJETIVOS · MÉTODO · VALIDACIÓN</span>
-  <div class="quote-orbit" aria-hidden="true"></div>
-</section>
-
-<section class="section docs-section">
-  <div class="section-kicker"><span>03 / ESTRUCTURA DEL INFORME</span><span class="kicker-line"></span><span>PRÁCTICA UNIVERSITARIA</span></div>
-  <div class="docs-grid">
-    <div><h2>Contenido<br>del <span class="serif-italic">informe.</span></h2><p>Una estructura académica para presentar el problema, explicar el método y registrar los resultados reales de la práctica.</p></div>
-    <div class="doc-link-list">
-      <a href="{{ '/proyecto/' | relative_url }}"><span class="doc-link-icon">01</span><span><strong>Planteamiento</strong><small>Objetivo, tarea y sistema robótico</small></span><span class="doc-arrow">↗</span></a>
-      <a href="{{ '/trayectorias/' | relative_url }}"><span class="doc-link-icon">02</span><span><strong>Metodología</strong><small>Planificación de trayectorias</small></span><span class="doc-arrow">↗</span></a>
-      <a href="{{ '/documentacion/' | relative_url }}"><span class="doc-link-icon">03</span><span><strong>Resultados y documentación</strong><small>Pruebas, observaciones y materiales</small></span><span class="doc-arrow">↗</span></a>
+  <section class="report-section report-method" id="metodologia">
+    <div class="report-section-label"><span>02</span><span>METODOLOGÍA</span></div>
+    <div class="report-section-content">
+      <h2>Flujo de trabajo</h2>
+      <div class="method-table">
+        <div class="method-row method-header"><span>ETAPA</span><span>ACTIVIDAD TÉCNICA</span><span>REGISTRO</span></div>
+        <a class="method-row" href="{{ '/proyecto/' | relative_url }}"><span>01 <b>Modelado</b></span><span>Caracterizar tarea, poses objetivo y espacio de trabajo.</span><span>Planteamiento <i>↗</i></span></a>
+        <a class="method-row" href="{{ '/trayectorias/' | relative_url }}"><span>02 <b>Planificación</b></span><span>Definir y analizar la trayectoria entre configuraciones.</span><span>Metodología <i>↗</i></span></a>
+        <a class="method-row" href="{{ '/documentacion/' | relative_url }}"><span>03 <b>Validación</b></span><span>Documentar ejecución, observaciones y limitaciones.</span><span>Resultados <i>↗</i></span></a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="closing-cta">
-  <span class="eyebrow">INFORME DE PRÁCTICA · UR3</span>
-  <h2>Del planteamiento<br><span>a la validación.</span></h2>
-  <a class="button button-cream" href="{{ '/documentacion/' | relative_url }}">Consultar documentación <span aria-hidden="true">↗</span></a>
-  <span class="closing-spark" aria-hidden="true">✳</span>
-</section>
+  <section class="report-section report-status" id="estado">
+    <div class="report-section-label"><span>03</span><span>ESTADO DEL INFORME</span></div>
+    <div class="report-section-content status-content">
+      <div><h2>Documento en desarrollo</h2><p>La estructura presenta el problema y organiza el trabajo. No se incluyen resultados simulados: los datos experimentales, el software y la configuración se añadirán cuando estén disponibles.</p></div>
+      <a class="status-link" href="{{ '/documentacion/' | relative_url }}">Ver documentación <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <footer class="report-colophon"><span>PRÁCTICA UNIVERSITARIA DE INGENIERÍA</span><span>UR3 <b>·</b> PLANIFICACIÓN DE MOVIMIENTO</span></footer>
+</article>

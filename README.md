@@ -1,4 +1,4 @@
-# UR3 Barista — Informe de práctica
+# Informe técnico UR3 — Planificación de trayectorias
 
 Sitio e informe académico para la práctica de planificación de trayectorias de un UR3 en una tarea de preparación de café.
 

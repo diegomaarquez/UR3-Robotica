@@ -1,18 +1,18 @@
 ---
 layout: default
 title: Trayectorias
-description: Cómo se plantea la planificación del movimiento para el UR3 barista.
+description: Metodología de planificación del movimiento para un robot manipulador UR3.
 permalink: /trayectorias/
 ---
 <section class="page-hero">
-  <p class="eyebrow"><span class="status-dot"></span> 02 / PLANIFICACIÓN</p>
-  <h1>El camino<br>hacia el <span class="highlight">café.</span></h1>
-  <p>La planificación conecta una tarea cotidiana con un problema de movimiento en robótica.</p>
+  <p class="eyebrow"><span class="status-dot"></span> 02 / METODOLOGÍA</p>
+  <h1>Planificación<br>del <span class="highlight">movimiento.</span></h1>
+  <p>Formulación del problema de planificación y descripción del proceso para conectar las configuraciones objetivo del manipulador.</p>
 </section>
 <section class="section article-section">
-  <div class="section-kicker"><span>EL PROCESO</span><span class="kicker-line"></span><span>PENSAR ANTES DE MOVER</span></div>
+  <div class="section-kicker"><span>FUNDAMENTO</span><span class="kicker-line"></span><span>CONFIGURACIÓN Y TRAYECTORIA</span></div>
   <div class="article-grid">
-    <h2>De la pose<br>al <span class="serif-italic">recorrido.</span></h2>
+    <h2>Del estado inicial<br>a la <span class="serif-italic">configuración final.</span></h2>
     <div class="prose">
       <p>Una trayectoria describe cómo evoluciona el movimiento entre una configuración inicial y una final. En un manipulador, no basta con especificar dónde termina el efector: también importa el camino que recorre.</p>
       <p>Para abordar la tarea, se identifican las poses necesarias, se considera el entorno y se selecciona una estrategia de planificación compatible con las herramientas utilizadas en la práctica.</p>
@@ -21,7 +21,7 @@ permalink: /trayectorias/
   </div>
 </section>
 <section class="section trajectory-section">
-  <div class="section-kicker"><span>UNA SECUENCIA POSIBLE</span><span class="kicker-line"></span><span>ESQUEMA CONCEPTUAL</span></div>
+  <div class="section-kicker"><span>SECUENCIA DE REFERENCIA</span><span class="kicker-line"></span><span>ESQUEMA CONCEPTUAL</span></div>
   <div class="trajectory-board">
     <div class="trajectory-path" aria-hidden="true"><span class="path-dot dot-a"></span><span class="path-dot dot-b"></span><span class="path-dot dot-c"></span><span class="path-dot dot-d"></span></div>
     <div class="trajectory-stops">
