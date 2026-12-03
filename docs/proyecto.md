@@ -41,6 +41,34 @@ permalink: /proyecto/
 </section>
 
 <section class="section article-section">
+  <div class="section-kicker"><span>EJECUCIÓN SIMULADA</span><span class="kicker-line"></span><span>ESCENA Y MANIOBRAS</span></div>
+  <div class="article-grid">
+    <h2>Escena y<br><span class="serif-italic">maniobras.</span></h2>
+    <div class="prose">
+      <p>La vista general muestra la estación completa en RoboDK. Las capturas siguientes recorren tres momentos del ciclo: tomar la jarra, servir en el vaso y agarrar el vaso para su entrega.</p>
+    </div>
+  </div>
+  <div class="simulation-gallery">
+    <figure class="simulation-overview">
+      <img src="{{ '/assets/images/planta-simulacion.png' | relative_url }}" alt="Vista general de la celda barista simulada en RoboDK, con el UR12e, la cafetera y la estación de servicio." width="2136" height="1200" loading="lazy">
+      <figcaption><span>VISTA GENERAL</span>Estación completa de la simulación.</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ '/assets/images/tomando-jarra.png' | relative_url }}" alt="El UR12e sujeta la jarra por el asa con la pinza." width="1062" height="1197" loading="lazy">
+      <figcaption><span>01 / TOMA</span>Agarre de la jarra por el asa.</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ '/assets/images/sirviendo-vaso.png' | relative_url }}" alt="El UR12e inclina la jarra sobre el vaso durante el vertido simulado." width="1258" height="1147" loading="lazy">
+      <figcaption><span>02 / SERVIDO</span>Vertido de la jarra en el vaso.</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ '/assets/images/agarrando-vaso.png' | relative_url }}" alt="La pinza del UR12e agarra el vaso junto a la estación de servicio." width="1184" height="1179" loading="lazy">
+      <figcaption><span>03 / ENTREGA</span>Agarre del vaso para trasladarlo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section article-section">
   <div class="section-kicker"><span>JERARQUÍA DE ESCENA</span><span class="kicker-line"></span><span>ÁRBOL DE ÍTEMS ROBODK</span></div>
   <div class="article-grid">
     <h2>Referencias<br>y <span class="serif-italic">objetos.</span></h2>

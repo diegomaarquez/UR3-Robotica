@@ -340,6 +340,12 @@ a.method-row:hover { background: #17232e; }
 }
 
 .section-lead { margin: 0 0 20px; color: #aab6bf; font: 13px/1.7 var(--sans); }
+.simulation-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.simulation-gallery figure { min-width: 0; margin: 0; padding: 9px; border: 1px solid #2a3947; background: #111a23; }
+.simulation-gallery .simulation-overview { grid-column: 1 / -1; }
+.simulation-gallery img { display: block; width: 100%; height: auto; background: #0b1118; }
+.simulation-gallery figcaption { display: grid; gap: 6px; padding: 12px 4px 3px; color: #cad3d9; font: 11px/1.5 var(--sans); }
+.simulation-gallery figcaption span { color: #8da1af; font: 8px var(--mono); letter-spacing: .07em; }
 .model-config { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 20px 0 14px; padding: 11px 13px; border: 1px solid #2a3947; background: #101923; color: #8293a0; font: 9px var(--mono); letter-spacing: .04em; }
 .model-config strong { padding-left: 5px; color: #d3dee6; font-weight: 500; }
 .simulink-board { padding: 20px; border: 1px solid #344451; background: #0e151d; }
@@ -433,6 +439,8 @@ a.method-row:hover { background: #17232e; }
 }
 @media (max-width: 680px) {
   .simulink-board { padding: 12px; }
+  .simulation-gallery { grid-template-columns: 1fr; }
+  .simulation-gallery .simulation-overview { grid-column: auto; }
   .sim-block { min-height: 70px; padding: 11px 13px; }
   .sim-block strong { font-size: 12px; }
   .sim-block small { font-size: 10px; }
