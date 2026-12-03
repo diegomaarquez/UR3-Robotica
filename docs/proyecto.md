@@ -1,31 +1,72 @@
 ---
 layout: default
-title: El proyecto
-description: Planteamiento académico de la práctica de planificación de trayectorias con un robot UR3.
+title: Sistema y arquitectura
+description: Descripción de la celda barista UR12e, la evolución del control y la jerarquía de la escena RoboDK.
 permalink: /proyecto/
 ---
 <section class="page-hero">
-  <p class="eyebrow"><span class="status-dot"></span> 01 / PLANTEAMIENTO DEL PROBLEMA</p>
-  <h1>Definición de la<br><span class="highlight">tarea robótica.</span></h1>
-  <p>Planteamiento de una práctica universitaria de planificación de trayectorias para un robot manipulador Universal Robots UR3.</p>
+  <p class="eyebrow"><span class="status-dot"></span> 01 / SISTEMA Y ARQUITECTURA</p>
+  <h1>Celda de servicio<br><span class="highlight">robotizada.</span></h1>
+  <p>Manipulador UR12e de seis grados de libertad, pinza RobotiQ 2F-140 y escena de trabajo en RoboDK, coordinados desde Simulink y MATLAB.</p>
 </section>
+
 <section class="section article-section">
-  <div class="section-kicker"><span>CONTEXTO Y ALCANCE</span><span class="kicker-line"></span><span>SISTEMA Y TAREA</span></div>
+  <div class="section-kicker"><span>OBJETIVO FUNCIONAL</span><span class="kicker-line"></span><span>CICLO DE SERVICIO</span></div>
   <div class="article-grid">
-    <h2>Formulación del<br><span class="serif-italic">problema.</span></h2>
+    <h2>De la cafetera<br>a la <span class="serif-italic">entrega.</span></h2>
     <div class="prose">
-      <p>La preparación de café se utiliza como contexto para estudiar movimiento robótico. El brazo debe desplazarse entre poses definidas dentro de un espacio de trabajo compartido con objetos y superficies.</p>
-      <p>La práctica se centra en planificar trayectorias para el UR3: definir el objetivo, conectar las poses intermedias y analizar el movimiento del robot a lo largo del recorrido.</p>
-      <p>Los detalles del montaje, las herramientas empleadas y los resultados se incorporarán conforme se realice y documente la práctica.</p>
+      <p>El sistema automatiza una rutina de preparación y entrega. El UR12e parte de Home, toma una jarra por el asa, la traslada sobre un vaso y realiza la inclinación de vertido. Después devuelve y libera la jarra, agarra el vaso, lo transporta hasta una zona de entrega y retorna a Home.</p>
+      <p>La simulación física y visual se ejecuta en RoboDK. Simulink genera referencias temporales y articulares; funciones MATLAB conectan el modelo con el robot y el mecanismo de pinza mediante la API Robolink.</p>
+      <p>La arquitectura está organizada para separar posición, orientación, movimiento articular y eventos de agarre, reduciendo interferencias con la barra y el mobiliario de la estación.</p>
     </div>
   </div>
 </section>
+
 <section class="section detail-section">
-  <div class="section-kicker"><span>DESCRIPCIÓN DEL SISTEMA</span><span class="kicker-line"></span><span>ELEMENTOS DEL ESTUDIO</span></div>
+  <div class="section-kicker"><span>EVOLUCIÓN DEL CONTROL</span><span class="kicker-line"></span><span>DECISIONES DE DISEÑO</span></div>
   <div class="detail-grid">
-    <article><span class="detail-number">A /</span><h3>El robot</h3><p>Un brazo colaborativo UR3, protagonista de la tarea y plataforma para explorar el movimiento.</p></article>
-    <article><span class="detail-number">B /</span><h3>La tarea</h3><p>Una secuencia de preparación de café, formulada mediante objetivos de movimiento observables.</p></article>
-    <article><span class="detail-number">C /</span><h3>El reto</h3><p>Planificar trayectorias que conecten las poses de forma coherente dentro del entorno de trabajo.</p></article>
+    <article><span class="detail-number">01 / MODELO</span><h3>UR3 → UR12e</h3><p>La plantilla inicial se actualizó a la geometría DH del UR12e. Se añadió el desplazamiento del TCP hasta el punto de agarre de los dedos.</p></article>
+    <article><span class="detail-number">02 / CINEMÁTICA</span><h3>Jacobiano → CI analítica</h3><p>El control diferencial original solo seguía posición y dejaba libre la orientación. Se sustituyó por cinemática inversa analítica con pose de orientación explícita.</p></article>
+    <article><span class="detail-number">03 / PLANIFICACIÓN</span><h3>Trasladar y rotar</h3><p>La posición y la orientación se conmutan por fases temporales, usando interpolación quíntica para reducir cambios bruscos y saltos de rama.</p></article>
   </div>
 </section>
-<section class="page-next"><a href="{{ '/trayectorias/' | relative_url }}"><span>SIGUIENTE · 02</span><strong>Planificación de trayectorias <span aria-hidden="true">↗</span></strong></a></section>
+
+<section class="section article-section">
+  <div class="section-kicker"><span>COMPONENTES</span><span class="kicker-line"></span><span>ESPECIFICACIÓN DE LA CELDA</span></div>
+  <div class="detail-grid">
+    <article><span class="detail-number">ROBOT</span><h3>UR12e</h3><p>Manipulador serial de seis articulaciones rotacionales. El vector articular se representa como q = [q₁ … q₆]ᵀ en radianes dentro de la cinemática.</p></article>
+    <article><span class="detail-number">HERRAMIENTA</span><h3>RobotiQ 2F-140</h3><p>Pinza paralela con apertura controlada en milímetros. El TCP calibrado añade 0.163 m desde la brida al centro de agarre.</p></article>
+    <article><span class="detail-number">SIMULACIÓN</span><h3>RoboDK + Simulink</h3><p>RoboDK mantiene la escena y la cinemática visual; Simulink ejecuta la rutina temporal y MATLAB sirve de puente entre ambos entornos.</p></article>
+  </div>
+</section>
+
+<section class="section article-section">
+  <div class="section-kicker"><span>JERARQUÍA DE ESCENA</span><span class="kicker-line"></span><span>ÁRBOL DE ÍTEMS ROBODK</span></div>
+  <div class="article-grid">
+    <h2>Referencias<br>y <span class="serif-italic">objetos.</span></h2>
+    <div class="prose">
+      <p>Los scripts buscan elementos mediante nombres exactos con <code>RDK.Item('NombreExacto')</code>. Los objetos manipulables se organizan bajo marcos de referencia estables para que al sujetar y soltar conserven su pose local.</p>
+      <pre class="code-snippet"><code>New Station
+└── UR12e Base
+    ├── UR12e
+    │   └── RobotiQ 2F-140 Gripper (Mechanism)
+    ├── Referencia_Cafetera
+    │   └── cafetera
+    ├── Referencia_Vaso
+    │   └── vaso
+    ├── Posicionar vaso
+    └── CafeteriaStarbuck_Dani</code></pre>
+      <p class="code-caption">Árbol lógico de la estación. Los identificadores deben coincidir exactamente con los nombres consultados por los scripts.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section detail-section">
+  <div class="section-kicker"><span>INTERACCIÓN DE OBJETOS</span><span class="kicker-line"></span><span>PINZA Y REFERENCIAS</span></div>
+  <div class="detail-grid">
+    <article><span class="detail-number">APERTURA</span><h3>Escala de pinza</h3><p>140 mm corresponde a apertura completa; el mecanismo se acciona con <code>gripper.setJoints(apertura_mm)</code>, no con MoveJ.</p></article>
+    <article><span class="detail-number">AGARRE</span><h3>Jarra y vaso</h3><p>Al agarrar, el objeto cambia de padre a la pinza con <code>setParentStatic(gripper)</code>; al soltar, regresa a su marco o al marco de entrega.</p></article>
+    <article><span class="detail-number">ESTACIÓN</span><h3>Persistencia de pose</h3><p>El estado de reinicio devuelve los objetos a sus poses iniciales guardadas, incluso si una simulación anterior se interrumpió.</p></article>
+  </div>
+</section>
+<section class="page-next"><a href="{{ '/trayectorias/' | relative_url }}"><span>SIGUIENTE · 02</span><strong>Modelo cinemático y trayectorias <span aria-hidden="true">↗</span></strong></a></section>

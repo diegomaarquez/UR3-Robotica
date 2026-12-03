@@ -1,5 +1,5 @@
-title: Informe técnico UR3 — Planificación de trayectorias
-description: Memoria técnica de una práctica universitaria sobre planificación de trayectorias para un robot manipulador UR3.
+title: Celda Barista UR12e — Memoria técnica
+description: Memoria técnica de una celda robotizada barista con UR12e, cinemática analítica, Simulink y RoboDK.
 lang: es
 url: https://diegomaarquez.github.io
 baseurl: /UR3-Robotica
@@ -9,3 +9,4 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - "Documentacion Tecnica Completa - Celda Robotizada Barista UR12e.pdf"

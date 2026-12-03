@@ -1,14 +1,14 @@
-# Informe técnico UR3 — Planificación de trayectorias
+# Celda Barista UR12e — Memoria técnica
 
-Sitio e informe académico para la práctica de planificación de trayectorias de un UR3 en una tarea de preparación de café.
+Memoria técnica de una celda robotizada barista con UR12e, pinza RobotiQ 2F-140, cinemática analítica, planificación temporal en Simulink e integración con RoboDK.
 
 ## Sitio
 
 La web está construida con Jekyll. El contenido y los recursos se encuentran en [`docs/`](./docs/); GitHub Actions construye y publica el sitio en GitHub Pages al actualizar `main`.
 
-- [Inicio](./docs/index.html)
-- [El proyecto](./docs/proyecto.md)
-- [Planificación de trayectorias](./docs/trayectorias.md)
-- [Documentación de la práctica](./docs/documentacion.md)
+- [Resumen y arquitectura interactiva](./docs/index.html)
+- [Sistema y evolución del control](./docs/proyecto.md)
+- [Cinemática y planificación](./docs/trayectorias.md)
+- [Ejecución, integración y diagnóstico](./docs/documentacion.md)
 
-La documentación técnica y los resultados concretos se irán completando con la información real de la práctica.
+El modelo Simulink original (`Control_UR12e.slx`) no está incluido; el diagrama interactivo refleja el flujo funcional descrito en la memoria técnica, no una copia exacta del archivo de modelo.

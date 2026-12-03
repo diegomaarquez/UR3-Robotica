@@ -9,15 +9,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=technical-report-1">
-    <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v=system-report-2">
+    <script src="{{ '/assets/js/main.js' | relative_url }}?v=system-report-2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="UR3, informe de práctica, inicio">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="UR12e, memoria técnica, inicio">
         <span class="brand-mark" aria-hidden="true">U<span>·</span></span>
-        <span>UR3 <span class="brand-plus">/</span> INFORME</span>
+        <span>UR12e <span class="brand-plus">/</span> MEMORIA</span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="sr-only">Abrir menú</span>
@@ -25,9 +25,9 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
         <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Resumen</a>
-        <a href="{{ '/proyecto/' | relative_url }}" {% if page.url contains 'proyecto' %}aria-current="page"{% endif %}>Planteamiento</a>
-        <a href="{{ '/trayectorias/' | relative_url }}" {% if page.url contains 'trayectorias' %}aria-current="page"{% endif %}>Metodología</a>
-        <a class="nav-cta" href="{{ '/documentacion/' | relative_url }}">Resultados y documentación <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/proyecto/' | relative_url }}" {% if page.url contains 'proyecto' %}aria-current="page"{% endif %}>Sistema</a>
+        <a href="{{ '/trayectorias/' | relative_url }}" {% if page.url contains 'trayectorias' %}aria-current="page"{% endif %}>Cinemática</a>
+        <a class="nav-cta" href="{{ '/documentacion/' | relative_url }}">Ejecución y pruebas <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -38,9 +38,9 @@
     <footer class="site-footer">
       <a class="brand footer-brand" href="{{ '/' | relative_url }}">
         <span class="brand-mark" aria-hidden="true">U<span>·</span></span>
-        <span>UR3 <span class="brand-plus">/</span> INFORME</span>
+        <span>UR12e <span class="brand-plus">/</span> MEMORIA</span>
       </a>
-      <p>Memoria técnica · robótica y planificación de movimiento</p>
+      <p>Celda robotizada · cinemática y planificación de movimiento</p>
       <span class="footer-note">INFORME TÉCNICO <span aria-hidden="true">·</span></span>
     </footer>
   </body>

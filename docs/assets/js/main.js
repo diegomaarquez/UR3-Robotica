@@ -40,3 +40,22 @@ if ("IntersectionObserver" in window) {
 } else {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
+
+document.querySelectorAll("[data-sim-block]").forEach((block) => {
+  block.addEventListener("click", () => {
+    const detail = document.querySelector(
+      `#sim-detail-${block.dataset.simBlock}`,
+    );
+    if (detail instanceof HTMLDialogElement) detail.showModal();
+  });
+});
+
+document.querySelectorAll(".sim-dialog").forEach((dialog) => {
+  dialog.querySelector(".dialog-close")?.addEventListener("click", () => {
+    dialog.close();
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});

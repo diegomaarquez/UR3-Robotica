@@ -1,91 +1,194 @@
 ---
 layout: default
-title: Informe técnico
-description: Informe técnico de práctica universitaria sobre planificación de trayectorias para un robot manipulador UR3.
+title: Memoria técnica UR12e
+description: Memoria técnica de una celda robotizada barista con UR12e, cinemática analítica, planificación de trayectorias, Simulink y RoboDK.
 ---
 <article class="report">
   <header class="report-cover">
     <div class="report-cover-copy">
-      <p class="report-kicker"><span class="status-dot"></span> INFORME TÉCNICO <span class="report-kicker-divider">/</span> PRÁCTICA DE ROBÓTICA</p>
-      <p class="report-number">DOCUMENTO 01 <span>·</span> MANIPULACIÓN ROBÓTICA</p>
-      <h1>Planificación de trayectorias en un <span>manipulador UR3</span></h1>
-      <p class="report-subtitle">Aplicación a una tarea de preparación de café</p>
-      <p class="report-abstract">Este trabajo aborda la definición y planificación del movimiento de un robot colaborativo de seis grados de libertad. La tarea de preparación de café se emplea como caso de estudio para organizar poses objetivo, analizar el recorrido y documentar su validación.</p>
-      <a class="report-link" href="{{ '/proyecto/' | relative_url }}">Consultar planteamiento y alcance <span aria-hidden="true">→</span></a>
+      <p class="report-kicker"><span class="status-dot"></span> MEMORIA TÉCNICA <span class="report-kicker-divider">/</span> INTEGRACIÓN DE ROBÓTICA</p>
+      <p class="report-number">SISTEMA 01 <span>·</span> MANIPULACIÓN Y CONTROL</p>
+      <h1>Celda robotizada<br>barista <span>UR12e</span></h1>
+      <p class="report-subtitle">Cinemática analítica, trayectorias y simulación integrada</p>
+      <p class="report-abstract">Desarrollo de una celda de servicio con manipulador de seis grados de libertad y pinza paralela RobotiQ 2F-140. El sistema coordina la generación de trayectorias cartesianas, la cinemática inversa y el control de objetos en RoboDK desde un modelo de Simulink.</p>
+      <a class="report-link" href="{{ '/proyecto/' | relative_url }}">Ver sistema y evolución del diseño <span aria-hidden="true">→</span></a>
     </div>
-
     <figure class="technical-figure">
-      <div class="figure-heading"><span>FIG. 01</span><span>REPRESENTACIÓN CONCEPTUAL</span></div>
+      <div class="figure-heading"><span>FIG. 01</span><span>TRAYECTORIA DEL TCP · ESQUEMA</span></div>
       <svg class="trajectory-plot" viewBox="0 0 520 370" role="img" aria-labelledby="plot-title plot-desc" xmlns="http://www.w3.org/2000/svg">
-        <title id="plot-title">Esquema conceptual de una trayectoria robótica</title>
-        <desc id="plot-desc">Ejes cartesianos y curva de trayectoria ilustrativa entre una pose inicial, un punto intermedio y una pose objetivo. No representa datos medidos.</desc>
-        <defs>
-          <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M32 0H0V32" fill="none" stroke="#293640" stroke-width="1"/>
-          </pattern>
-        </defs>
+        <title id="plot-title">Esquema de trayectoria cartesiana del efector final</title>
+        <desc id="plot-desc">Representación ilustrativa del recorrido del TCP entre poses objetivo; no son datos medidos.</desc>
+        <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#293640" stroke-width="1"/></pattern></defs>
         <rect x="34" y="20" width="450" height="300" fill="url(#grid)" stroke="#35424c"/>
         <path d="M85 274H441M85 274V56M85 274L45 305" class="plot-axis"/>
         <path d="M441 274l-9-5v10zM85 56l-5 9h10zM45 305l2-10 7 7z" fill="#91a2ae"/>
-        <text x="449" y="280" class="plot-label">X</text>
-        <text x="80" y="46" class="plot-label">Z</text>
-        <text x="31" y="322" class="plot-label">Y</text>
+        <text x="449" y="280" class="plot-label">X</text><text x="80" y="46" class="plot-label">Z</text><text x="31" y="322" class="plot-label">Y</text>
         <path d="M111 240C154 232 158 166 221 165S299 229 326 171 378 95 416 113" class="plot-path"/>
-        <path d="M111 240C154 232 158 166 221 165S299 229 326 171 378 95 416 113" class="plot-path-glow"/>
-        <circle cx="111" cy="240" r="6" class="plot-point"/>
-        <circle cx="221" cy="165" r="6" class="plot-point"/>
-        <circle cx="326" cy="171" r="6" class="plot-point"/>
-        <circle cx="416" cy="113" r="7" class="plot-target"/>
-        <text x="93" y="263" class="plot-note">q₀</text>
-        <text x="209" y="150" class="plot-note">q₁</text>
-        <text x="402" y="96" class="plot-note">qf</text>
-        <text x="38" y="350" class="plot-foot">TRAZA ILUSTRATIVA · SIN DATOS EXPERIMENTALES</text>
+        <circle cx="111" cy="240" r="6" class="plot-point"/><circle cx="221" cy="165" r="6" class="plot-point"/><circle cx="326" cy="171" r="6" class="plot-point"/><circle cx="416" cy="113" r="7" class="plot-target"/>
+        <text x="93" y="263" class="plot-note">P₀</text><text x="209" y="150" class="plot-note">Pᵢ</text><text x="402" y="96" class="plot-note">Pᶠ</text>
+        <text x="38" y="350" class="plot-foot">REPRESENTACIÓN CONCEPTUAL · NO A ESCALA</text>
       </svg>
-      <figcaption>Esquema de poses y trayectoria · no a escala</figcaption>
+      <figcaption>Poses cartesianas y desplazamiento del TCP</figcaption>
     </figure>
-
-    <div class="report-index"><span>ÁREA</span><strong>ROBÓTICA</strong><span class="index-separator"></span><span>SISTEMA</span><strong>UR3 · 6 GDL</strong></div>
+    <div class="report-index"><span>PLATAFORMA</span><strong>UR12e · 6 GDL</strong><span class="index-separator"></span><span>EFECTOR</span><strong>ROBOTIQ 2F-140</strong></div>
   </header>
 
-  <section class="report-facts" aria-label="Ficha técnica del trabajo">
-    <div><span>PLATAFORMA</span><strong>Universal Robots UR3</strong></div>
-    <div><span>TIPO DE SISTEMA</span><strong>Manipulador serial</strong></div>
-    <div><span>PROBLEMA</span><strong>Planificación de trayectorias</strong></div>
-    <div><span>CASO DE ESTUDIO</span><strong>Tarea de preparación de café</strong></div>
+  <section class="report-facts" aria-label="Parámetros generales del sistema">
+    <div><span>MANIPULADOR</span><strong>Universal Robots UR12e</strong></div>
+    <div><span>EFECTOR FINAL</span><strong>RobotiQ 2F-140</strong></div>
+    <div><span>ENTORNO 3D</span><strong>RoboDK · API Robolink</strong></div>
+    <div><span>CONTROL</span><strong>Simulink · MATLAB</strong></div>
   </section>
 
   <section class="report-section report-summary" id="resumen">
-    <div class="report-section-label"><span>01</span><span>RESUMEN Y OBJETIVOS</span></div>
+    <div class="report-section-label"><span>01</span><span>RESUMEN DEL SISTEMA</span></div>
     <div class="report-section-content">
-      <h2>Objetivo del trabajo</h2>
-      <p>Estudiar el proceso de planificación de movimiento para un robot UR3 mediante una tarea de manipulación definida en el espacio de trabajo. El caso del café proporciona el contexto de aplicación; el análisis se centra en el robot, sus poses y la trayectoria entre ellas.</p>
-      <div class="objective-box">
-        <span class="objective-symbol" aria-hidden="true">∑</span>
-        <div><strong>Alcance de esta memoria</strong><p>Definición de la tarea, planteamiento de la planificación y registro de pruebas. Los parámetros, herramientas y resultados se incorporarán una vez confirmados durante la práctica.</p></div>
+      <h2>Objetivo y alcance</h2>
+      <p>Automatizar una secuencia de servicio: salir de Home, tomar una cafetera por el asa, trasladarla sobre un vaso, simular el vertido, devolverla a su base, sujetar el vaso, llevarlo a la zona de entrega y regresar a Home. La solución combina planificación cartesiana con polinomios quínticos, cinemática inversa analítica y una escena de RoboDK sincronizada mediante funciones MATLAB llamadas desde Simulink.</p>
+      <div class="objective-box"><span class="objective-symbol" aria-hidden="true">Σ</span><div><strong>Estado de la plataforma</strong><p>El diseño final documentado corresponde a un UR12e. El desarrollo partió de una plantilla UR3 con control diferencial por Jacobiano y migró a las dimensiones DH del UR12e, incorporando además el TCP calibrado de la pinza.</p></div></div>
+    </div>
+  </section>
+
+  <section class="report-section report-method" id="arquitectura">
+    <div class="report-section-label"><span>02</span><span>ARQUITECTURA SIMULINK</span></div>
+    <div class="report-section-content">
+      <h2>Flujo de señales y bloques</h2>
+      <p class="section-lead">Pulsa un bloque para consultar sus entradas, salidas y función dentro del modelo.</p>
+      <div class="model-config"><span>MODELO <strong>Control_UR12e.slx</strong></span><span>FIXED STEP <strong>0.02 s</strong></span><span>STOP TIME <strong>74 s</strong></span></div>
+      <div class="simulink-board" aria-label="Diagrama interactivo de arquitectura Simulink">
+        <div class="sim-flow-row">
+          <button class="sim-block sim-source" type="button" data-sim-block="clock"><span class="sim-block-type">FUENTE</span><strong>Clock</strong><small>t · segundos</small></button>
+          <span class="sim-wire"><span>t</span></span>
+          <button class="sim-block" type="button" data-sim-block="trajectory"><span class="sim-block-type">MATLAB FUNCTION</span><strong>Trayectorias_<wbr>deseadas</strong><small>waypoints · polinomio quíntico</small></button>
+          <span class="sim-wire"><span>x<sub>d</sub>, y<sub>d</sub>, z<sub>d</sub></span></span>
+          <button class="sim-block sim-primary" type="button" data-sim-block="inverse"><span class="sim-block-type">MATLAB FUNCTION</span><strong>cin_inv</strong><small>CI analítica · q ∈ ℝ⁶ [rad]</small></button>
+          <span class="sim-wire"><span>q</span></span>
+          <button class="sim-block sim-output" type="button" data-sim-block="move"><span class="sim-block-type">MATLAB FUNCTION</span><strong>Mover_UR12e</strong><small>puente API · RoboDK</small></button>
+        </div>
+        <div class="sim-branch-row"><span class="sim-branch-label">Rama de verificación articular</span><span class="sim-wire"><span>q [6×1]</span></span><button class="sim-block sim-verify" type="button" data-sim-block="forward"><span class="sim-block-type">VERIFICACIÓN</span><strong>cin_dir</strong><small>q → posición [x, y, z]</small></button><span class="sim-wire"><span>x, y, z</span></span><span class="sim-scope">Scopes · comprobación cartesiana</span></div>
+        <div class="sim-flow-row sim-gripper-row">
+          <button class="sim-block sim-source" type="button" data-sim-block="clock"><span class="sim-block-type">MISMA FUENTE</span><strong>Clock</strong><small>t · segundos</small></button>
+          <span class="sim-wire"><span>t</span></span>
+          <button class="sim-block sim-gripper" type="button" data-sim-block="gripper"><span class="sim-block-type">MATLAB FUNCTION</span><strong>Control_Gripper</strong><small>apertura · eventos</small></button>
+          <span class="sim-wire sim-event-wire"><span>API + eventos</span></span>
+          <button class="sim-block sim-output" type="button" data-sim-block="robodk"><span class="sim-block-type">ESCENA 3D</span><strong>RoboDK</strong><small>robot · cafetera · vaso</small></button>
+        </div>
+        <div class="simulink-legend"><span><i class="legend-signal"></i> señal de datos</span><span><i class="legend-event"></i> evento de agarre / liberación</span><span class="diagram-note">Clock distribuye t al planificador, cin_inv y Control_Gripper. Esquema funcional; no es una captura del modelo .slx.</span></div>
+      </div>
+      <div class="model-note"><strong>Nota de implementación:</strong> la descripción permite reconstruir la arquitectura funcional, pero el archivo <code>Control_UR12e.slx</code> no está entre los materiales disponibles. Por ello, las máscaras, coordenadas gráficas y conexiones exactas del modelo original no se representan como una copia binaria del archivo.</div>
+    </div>
+  </section>
+
+  <dialog class="sim-dialog" id="sim-detail-clock" aria-labelledby="sim-title-clock">
+    <div class="sim-dialog-head"><p>SIMULINK / FUENTE DE TIEMPO</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
+    <h3 id="sim-title-clock">Clock</h3><p class="sim-dialog-summary">Genera el tiempo de simulación <code>t</code>, en segundos, que sincroniza las trayectorias, la orientación y los eventos de la pinza.</p>
+    <dl class="sim-io"><dt>Salida</dt><dd><code>t ∈ [0, 74] s</code></dd><dt>Conecta con</dt><dd><code>Trayectorias_deseadas</code>, <code>cin_inv</code> y <code>Control_Gripper</code></dd></dl>
+  </dialog>
+
+  <dialog class="sim-dialog" id="sim-detail-trajectory" aria-labelledby="sim-title-trajectory">
+    <div class="sim-dialog-head"><p>SIMULINK / MATLAB FUNCTION</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
+    <h3 id="sim-title-trajectory">Trayectorias_deseadas(t)</h3><p class="sim-dialog-summary">Selecciona el tramo temporal activo y calcula la posición deseada del TCP. Durante las rotaciones en punto fijo o el cierre de la pinza mantiene constantes las coordenadas.</p>
+    <dl class="sim-io"><dt>Entrada</dt><dd><code>t</code>, desde Clock</dd><dt>Salidas</dt><dd><code>x<sub>d</sub>, y<sub>d</sub>, z<sub>d</sub></code> y derivadas para monitorización</dd><dt>Método</dt><dd>Waypoints unidos con polinomios quínticos de quinto orden.</dd></dl>
+    <p>La posición y la orientación se conmutan por fases: primero se traslada con orientación constante y después se rota con la posición fija para reducir saltos de rama y riesgo de colisión.</p>
+  </dialog>
+
+  <dialog class="sim-dialog" id="sim-detail-inverse" aria-labelledby="sim-title-inverse">
+    <div class="sim-dialog-head"><p>SIMULINK / MATLAB FUNCTION</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
+    <h3 id="sim-title-inverse">cin_inv(px, py, pz, t)</h3><p class="sim-dialog-summary">Calcula una solución articular cerrada para la posición solicitada y la orientación determinada por la fase de la rutina.</p>
+    <dl class="sim-io"><dt>Entradas</dt><dd><code>px, py, pz</code> [m] y <code>t</code> [s]</dd><dt>Salida</dt><dd><code>q = [q₁ … q₆]ᵀ</code> [rad]</dd><dt>Orientación</dt><dd>Matriz <code>R = [n, o, a]</code>, conmutada según la fase temporal.</dd></dl>
+    <p>La solución geométrica obtiene q₁ desde el centro de muñeca, resuelve q₅ y q₆ con la orientación deseada, calcula q₂₃₄ y proyecta el problema en el plano del brazo para resolver hombro, codo y muñeca.</p>
+    <pre class="code-snippet"><code>d6 = 0.11655 + 0.163;  % brida + TCP calibrado
+q234 = q2 + q3 + q4;
+q3 = q23 - q2;
+q4 = q234 - q23;</code></pre>
+    <p class="code-caption">Extracto de parámetros y relaciones cinemáticas documentadas; no sustituye al código completo del bloque.</p>
+  </dialog>
+
+  <dialog class="sim-dialog" id="sim-detail-move" aria-labelledby="sim-title-move">
+    <div class="sim-dialog-head"><p>SIMULINK / INTERFAZ ROBODK</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
+    <h3 id="sim-title-move">Mover_UR12e(q)</h3><p class="sim-dialog-summary">Envía el vector articular calculado a RoboDK mediante una llamada extrínseca al intérprete MATLAB.</p>
+    <dl class="sim-io"><dt>Entrada</dt><dd><code>q</code>, seis articulaciones en radianes</dd><dt>Acción</dt><dd>Llama a <code>RoboDK_moveRobot_UR12e(q)</code>; el puente convierte a grados y ejecuta <code>MoveJ</code>.</dd></dl>
+    <pre class="code-snippet"><code>function Mover_UR12e(q)
+    coder.extrinsic('RoboDK_moveRobot_UR12e');
+    RoboDK_moveRobot_UR12e(q);
+end</code></pre>
+  </dialog>
+
+  <dialog class="sim-dialog" id="sim-detail-forward" aria-labelledby="sim-title-forward">
+    <div class="sim-dialog-head"><p>SIMULINK / VERIFICACIÓN</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
+    <h3 id="sim-title-forward">cin_dir(q)</h3><p class="sim-dialog-summary">Evalúa la cinemática directa con los seis valores articulares y los parámetros DH del UR12e más el TCP de la pinza.</p>
+    <dl class="sim-io"><dt>Entrada</dt><dd><code>q = [q₁ … q₆]ᵀ</code> [rad]</dd><dt>Salida</dt><dd>Posición cartesiana del TCP <code>[x, y, z]</code> [m]</dd><dt>Uso</dt><dd>Rama de comprobación y monitorización de la pose cartesiana.</dd></dl>
+    <pre class="code-snippet"><code>T₀₆ = T₀₁ · T₁₂ · T₂₃ · T₃₄ · T₄₅ · T₅₆
+[x, y, z]ᵀ = T₀₆(1:3, 4)</code></pre>
+  </dialog>
+
+  <dialog class="sim-dialog" id="sim-detail-gripper" aria-labelledby="sim-title-gripper">
+    <div class="sim-dialog-head"><p>SIMULINK / MATLAB FUNCTION</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
+    <h3 id="sim-title-gripper">Control_Gripper(t)</h3><p class="sim-dialog-summary">Programa la apertura de los dedos en milímetros y emite eventos para reiniciar la escena, sujetar o liberar cada objeto.</p>
+    <dl class="sim-io"><dt>Entrada</dt><dd><code>t</code>, tiempo de simulación</dd><dt>Salida API</dt><dd><code>RoboDK_gripper(apertura_mm, estado_agarre)</code></dd><dt>Estados</dt><dd><code>-1</code> reinicio; <code>1/2</code> cafetera; <code>3/4</code> vaso.</dd></dl>
+    <pre class="code-snippet"><code>function Control_Gripper(t)
+coder.extrinsic('RoboDK_gripper');
+estado_agarre = 0;
+if t &lt; 0.25
+    apertura_mm = 140; estado_agarre = -1;
+elseif t &lt; 8.0
+    apertura_mm = 140;
+elseif t &lt; 9.0
+    apertura_mm = 140 + (40 - 140) * ((t - 8.0) / 1.0);
+elseif t &lt; 38.5
+    apertura_mm = 40; estado_agarre = 1;
+elseif t &lt; 39.5
+    apertura_mm = 40 + (140 - 40) * ((t - 38.5) / 1.0);
+    estado_agarre = 2;
+elseif t &lt; 47.5
+    apertura_mm = 140 + (60 - 140) * ((t - 46.5) / 1.0);
+elseif t &lt; 64.5
+    apertura_mm = 60; estado_agarre = 3;
+elseif t &lt; 65.5
+    apertura_mm = 60 + (140 - 60) * ((t - 64.5) / 1.0);
+    estado_agarre = 4;
+else
+    apertura_mm = 140;
+end
+RoboDK_gripper(apertura_mm, estado_agarre);
+end</code></pre>
+    <p class="code-caption">Bloque MATLAB Function de control temporal de la pinza.</p>
+  </dialog>
+
+  <dialog class="sim-dialog" id="sim-detail-robodk" aria-labelledby="sim-title-robodk">
+    <div class="sim-dialog-head"><p>ENTORNO DE SIMULACIÓN</p><button class="dialog-close" type="button" aria-label="Cerrar">×</button></div>
+    <h3 id="sim-title-robodk">RoboDK · estación barista</h3><p class="sim-dialog-summary">Escena 3D y destino de las llamadas de articulación y pinza realizadas desde MATLAB.</p>
+    <dl class="sim-io"><dt>Robot</dt><dd>UR12e, 6 GDL</dd><dt>Mecanismo</dt><dd>RobotiQ 2F-140; 140 mm abierto, 0 mm cerrado.</dd><dt>Objetos</dt><dd>Cafetera y vaso bajo marcos de referencia dedicados.</dd><dt>Acoplamiento</dt><dd><code>setParentStatic</code> para sujetar y liberar objetos; <code>setJoints(apertura_mm)</code> para el mecanismo.</dd></dl>
+  </dialog>
+
+  <section class="report-section report-method" id="rutina">
+    <div class="report-section-label"><span>03</span><span>SECUENCIA DE OPERACIÓN</span></div>
+    <div class="report-section-content">
+      <h2>Ciclo barista · 74 s</h2>
+      <p class="section-lead">La separación temporal entre traslaciones y giros mantiene una orientación controlada durante el paso sobre la barra.</p>
+      <div class="timeline-table">
+        <div class="timeline-row timeline-head"><span>TIEMPO [s]</span><span>ETAPA</span><span>ACCIÓN Y ESTADO</span></div>
+        <div class="timeline-row"><span>0.00–0.25</span><strong>Inicialización</strong><span>Restaurar cafetera y vaso; Home [0, −90, −90, 0, 90, 0]°; pinza 140 mm.</span></div>
+        <div class="timeline-row"><span>0.25–5.00</span><strong>Salida de Home</strong><span>Giro de base en alto; después descenso frente a la cafetera.</span></div>
+        <div class="timeline-row"><span>5.00–9.00</span><strong>Aproximar y agarrar</strong><span>Aproximación al asa; cierre lineal 140 → 40 mm; evento 1 a 9 s.</span></div>
+        <div class="timeline-row"><span>9.00–20.00</span><strong>Traslado de cafetera</strong><span>Elevar en +Z y cruzar sobre la barra con orientación fija −X.</span></div>
+        <div class="timeline-row"><span>20.00–26.00</span><strong>Vertido</strong><span>Giro −X → −Y (20–21.5 s); inclinación 45° (21.5–24.5 s); retorno a −X.</span></div>
+        <div class="timeline-row"><span>26.00–39.50</span><strong>Devolver cafetera</strong><span>Regresar a su pose; liberar de 40 → 140 mm; evento 2 a 38.5 s.</span></div>
+        <div class="timeline-row"><span>39.50–47.50</span><strong>Tomar el vaso</strong><span>Retirada y giro en alto; cierre 140 → 60 mm; evento 3 a 47.5 s.</span></div>
+        <div class="timeline-row"><span>47.50–64.50</span><strong>Trasladar a entrega</strong><span>Elevar y transportar nivelado hacia P_entrega = [1.00, −0.75, 0.42] m.</span></div>
+        <div class="timeline-row"><span>64.50–74.00</span><strong>Depositar y volver</strong><span>Evento 4; abrir pinza a 140 mm y retornar a Home.</span></div>
       </div>
     </div>
   </section>
 
-  <section class="report-section report-method" id="metodologia">
-    <div class="report-section-label"><span>02</span><span>METODOLOGÍA</span></div>
-    <div class="report-section-content">
-      <h2>Flujo de trabajo</h2>
-      <div class="method-table">
-        <div class="method-row method-header"><span>ETAPA</span><span>ACTIVIDAD TÉCNICA</span><span>REGISTRO</span></div>
-        <a class="method-row" href="{{ '/proyecto/' | relative_url }}"><span>01 <b>Modelado</b></span><span>Caracterizar tarea, poses objetivo y espacio de trabajo.</span><span>Planteamiento <i>↗</i></span></a>
-        <a class="method-row" href="{{ '/trayectorias/' | relative_url }}"><span>02 <b>Planificación</b></span><span>Definir y analizar la trayectoria entre configuraciones.</span><span>Metodología <i>↗</i></span></a>
-        <a class="method-row" href="{{ '/documentacion/' | relative_url }}"><span>03 <b>Validación</b></span><span>Documentar ejecución, observaciones y limitaciones.</span><span>Resultados <i>↗</i></span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="report-section report-status" id="estado">
-    <div class="report-section-label"><span>03</span><span>ESTADO DEL INFORME</span></div>
+  <section class="report-section report-status" id="documentacion">
+    <div class="report-section-label"><span>04</span><span>MEMORIA TÉCNICA</span></div>
     <div class="report-section-content status-content">
-      <div><h2>Documento en desarrollo</h2><p>La estructura presenta el problema y organiza el trabajo. No se incluyen resultados simulados: los datos experimentales, el software y la configuración se añadirán cuando estén disponibles.</p></div>
-      <a class="status-link" href="{{ '/documentacion/' | relative_url }}">Ver documentación <span aria-hidden="true">↗</span></a>
+      <div><h2>Modelado, integración y pruebas</h2><p>Consulta los parámetros DH, la cinemática analítica, la planificación quíntica, la jerarquía de estación, la configuración de ejecución y el registro de fallos corregidos.</p></div>
+      <a class="status-link" href="{{ '/proyecto/' | relative_url }}">Sistema <span aria-hidden="true">↗</span></a>
+      <a class="status-link" href="{{ '/trayectorias/' | relative_url }}">Cinemática <span aria-hidden="true">↗</span></a>
+      <a class="status-link" href="{{ '/documentacion/' | relative_url }}">Pruebas <span aria-hidden="true">↗</span></a>
     </div>
   </section>
-
-  <footer class="report-colophon"><span>PRÁCTICA UNIVERSITARIA DE INGENIERÍA</span><span>UR3 <b>·</b> PLANIFICACIÓN DE MOVIMIENTO</span></footer>
+  <footer class="report-colophon"><span>MEMORIA TÉCNICA · CELDA ROBOTIZADA</span><span>UR12e <b>·</b> SIMULINK <b>·</b> ROBODK</span></footer>
 </article>
